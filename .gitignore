@@ -1,0 +1,20 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Generated import metadata and legacy import cache
+*.import
+.import/
+
+# Export and platform build output
+/android/
+/build/
+/dist/
+*.apk
+*.aab
+
+# Operating-system and editor temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*~

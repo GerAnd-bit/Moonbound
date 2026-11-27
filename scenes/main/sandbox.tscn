@@ -1,0 +1,192 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/world/coin.tscn" id="2_coin"]
+[ext_resource type="Script" path="res://scripts/systems/sandbox.gd" id="3_sandbox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_start"]
+size = Vector2(272, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_middle"]
+size = Vector2(246, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_right"]
+size = Vector2(186, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_end"]
+size = Vector2(148, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_a"]
+size = Vector2(96, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_b"]
+size = Vector2(72, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform_c"]
+size = Vector2(112, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(34, 10)
+
+[node name="Sandbox" type="Node2D"]
+script = ExtResource("3_sandbox")
+
+[node name="Background" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 240, 0, 240)
+color = Color(0.055, 0.07, 0.16, 1)
+z_index = -10
+
+[node name="Moon" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -22, 11, -19, 19, -11, 22, 0, 19, 11, 11, 19, 0, 22, -11, 19, -19, 11, -22, 0, -19, -11, -11, -19)
+position = Vector2(245, 42)
+color = Color(0.91, 0.9, 0.72, 1)
+z_index = -5
+
+[node name="FloorStart" type="StaticBody2D" parent="."]
+position = Vector2(136, 176)
+
+[node name="Visual" type="Polygon2D" parent="FloorStart"]
+polygon = PackedVector2Array(-136, -12, 136, -12, 136, 12, -136, 12)
+color = Color(0.16, 0.27, 0.31, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorStart"]
+shape = SubResource("RectangleShape2D_floor_start")
+
+[node name="FloorMiddle" type="StaticBody2D" parent="."]
+position = Vector2(429, 176)
+
+[node name="Visual" type="Polygon2D" parent="FloorMiddle"]
+polygon = PackedVector2Array(-123, -12, 123, -12, 123, 12, -123, 12)
+color = Color(0.16, 0.27, 0.31, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorMiddle"]
+shape = SubResource("RectangleShape2D_floor_middle")
+
+[node name="FloorRight" type="StaticBody2D" parent="."]
+position = Vector2(687, 176)
+
+[node name="Visual" type="Polygon2D" parent="FloorRight"]
+polygon = PackedVector2Array(-93, -12, 93, -12, 93, 12, -93, 12)
+color = Color(0.16, 0.27, 0.31, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorRight"]
+shape = SubResource("RectangleShape2D_floor_right")
+
+[node name="FloorEnd" type="StaticBody2D" parent="."]
+position = Vector2(886, 176)
+
+[node name="Visual" type="Polygon2D" parent="FloorEnd"]
+polygon = PackedVector2Array(-74, -12, 74, -12, 74, 12, -74, 12)
+color = Color(0.16, 0.27, 0.31, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloorEnd"]
+shape = SubResource("RectangleShape2D_floor_end")
+
+[node name="PlatformA" type="StaticBody2D" parent="."]
+position = Vector2(132, 140)
+
+[node name="Visual" type="Polygon2D" parent="PlatformA"]
+polygon = PackedVector2Array(-48, -6, 48, -6, 48, 6, -48, 6)
+color = Color(0.25, 0.43, 0.45, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformA"]
+shape = SubResource("RectangleShape2D_platform_a")
+
+[node name="PlatformB" type="StaticBody2D" parent="."]
+position = Vector2(250, 112)
+
+[node name="Visual" type="Polygon2D" parent="PlatformB"]
+polygon = PackedVector2Array(-36, -6, 36, -6, 36, 6, -36, 6)
+color = Color(0.25, 0.43, 0.45, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformB"]
+shape = SubResource("RectangleShape2D_platform_b")
+
+[node name="PlatformC" type="StaticBody2D" parent="."]
+position = Vector2(386, 132)
+
+[node name="Visual" type="Polygon2D" parent="PlatformC"]
+polygon = PackedVector2Array(-56, -6, 56, -6, 56, 6, -56, 6)
+color = Color(0.25, 0.43, 0.45, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformC"]
+shape = SubResource("RectangleShape2D_platform_c")
+
+[node name="PlatformD" type="StaticBody2D" parent="."]
+position = Vector2(518, 106)
+
+[node name="Visual" type="Polygon2D" parent="PlatformD"]
+polygon = PackedVector2Array(-36, -6, 36, -6, 36, 6, -36, 6)
+color = Color(0.25, 0.43, 0.45, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformD"]
+shape = SubResource("RectangleShape2D_platform_b")
+
+[node name="PlatformE" type="StaticBody2D" parent="."]
+position = Vector2(658, 130)
+
+[node name="Visual" type="Polygon2D" parent="PlatformE"]
+polygon = PackedVector2Array(-48, -6, 48, -6, 48, 6, -48, 6)
+color = Color(0.25, 0.43, 0.45, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformE"]
+shape = SubResource("RectangleShape2D_platform_a")
+
+[node name="Hazard" type="Area2D" parent="."]
+position = Vector2(495, 159)
+
+[node name="Visual" type="Polygon2D" parent="Hazard"]
+polygon = PackedVector2Array(-17, 5, -11, -5, -5, 5, 0, -5, 6, 5, 12, -5, 17, 5)
+color = Color(0.86, 0.35, 0.46, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard"]
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(48, 132)
+
+[node name="Coin1" parent="." instance=ExtResource("2_coin")]
+position = Vector2(104, 145)
+
+[node name="Coin2" parent="." instance=ExtResource("2_coin")]
+position = Vector2(132, 114)
+
+[node name="Coin3" parent="." instance=ExtResource("2_coin")]
+position = Vector2(250, 86)
+
+[node name="Coin4" parent="." instance=ExtResource("2_coin")]
+position = Vector2(386, 106)
+
+[node name="Coin5" parent="." instance=ExtResource("2_coin")]
+position = Vector2(518, 80)
+
+[node name="Coin6" parent="." instance=ExtResource("2_coin")]
+position = Vector2(658, 104)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 130.0
+offset_bottom = 26.0
+
+[node name="CoinLabel" type="Label" parent="CanvasLayer/HUD"]
+layout_mode = 0
+theme_override_colors/font_color = Color(1, 0.9, 0.55, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "Coins: 0"
+
+[node name="HelpLabel" type="Label" parent="CanvasLayer/HUD"]
+layout_mode = 0
+offset_top = 16.0
+theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
+theme_override_font_sizes/font_size = 7
+text = "Left/Right: move   Up or Space: jump   R: restart"
+
+[connection signal="body_entered" from="Hazard" to="." method="_on_hazard_body_entered"]
