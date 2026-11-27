@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/systems/star.gd" id="1_star"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_star"]
+radius = 6.0
+
+[node name="Star" type="Area2D" groups=["stars"]]
+script = ExtResource("1_star")
+monitoring = true
+
+[node name="Glow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -8, 2, -3, 8, -3, 4, 1, 5, 7, 0, 4, -5, 7, -4, 1, -8, -3, -2, -3)
+color = Color(0.55, 0.66, 1, 0.35)
+
+[node name="Visual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, -6, 2, -2, 6, -2, 3, 1, 4, 5, 0, 3, -4, 5, -3, 1, -6, -2, -2, -2)
+color = Color(1, 0.87, 0.32, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_star")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(64, 12)
+
+[node name="MeadowPlatform" type="StaticBody2D"]
+
+[node name="Earth" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -6, 32, -6, 32, 6, -32, 6)
+color = Color(0.12, 0.24, 0.25, 1)
+
+[node name="Grass" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -6, 32, -6, 32, -2, -32, -2)
+color = Color(0.31, 0.63, 0.42, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_platform")
