@@ -5,13 +5,41 @@ size = Vector2(64, 12)
 
 [node name="MeadowPlatform" type="StaticBody2D"]
 
-[node name="Earth" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-32, -6, 32, -6, 32, 6, -32, 6)
-color = Color(0.12, 0.24, 0.25, 1)
+[node name="SoilShadow" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -4, 32, -4, 32, 6, -32, 6)
+color = Color(0.055, 0.12, 0.18, 1)
 
-[node name="Grass" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(-32, -6, 32, -6, 32, -2, -32, -2)
+[node name="Soil" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -3, 32, -3, 32, 4, 25, 4, 25, 6, -24, 6, -24, 5, -32, 5)
+color = Color(0.1, 0.23, 0.27, 1)
+
+[node name="SoilShade" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, 2, -20, 2, -20, 4, -13, 4, -13, 3, 1, 3, 1, 5, 13, 5, 13, 3, 24, 3, 24, 5, 32, 5, 32, 6, -32, 6)
+color = Color(0.075, 0.17, 0.23, 1)
+
+[node name="StoneLeft" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-24, -1, -20, -1, -19, 1, -21, 2, -25, 1)
+color = Color(0.2, 0.35, 0.39, 1)
+
+[node name="StoneMiddle" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-3, 0, 2, 0, 3, 2, 0, 3, -4, 2)
+color = Color(0.18, 0.31, 0.37, 1)
+
+[node name="StoneRight" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(19, -1, 24, -1, 26, 1, 23, 2, 18, 1)
+color = Color(0.2, 0.35, 0.39, 1)
+
+[node name="GrassBase" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -6, 32, -6, 32, -2, 22, -2, 22, -1, 8, -1, 8, -2, -6, -2, -6, -1, -22, -1, -22, -2, -32, -2)
+color = Color(0.19, 0.45, 0.4, 1)
+
+[node name="GrassTop" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -6, -27, -6, -27, -8, -25, -8, -24, -6, -14, -6, -14, -7, -11, -7, -10, -6, 0, -6, 1, -8, 3, -8, 4, -6, 15, -6, 16, -7, 19, -7, 20, -6, 29, -6, 30, -8, 32, -8, 32, -4, -32, -4)
 color = Color(0.31, 0.63, 0.42, 1)
+
+[node name="GrassHighlights" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-30, -6, -23, -6, -23, -5, -30, -5, -9, -6, -2, -6, -2, -5, -9, -5, 8, -6, 14, -6, 14, -5, 8, -5, 22, -6, 28, -6, 28, -5, 22, -5)
+color = Color(0.45, 0.75, 0.52, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_platform")
