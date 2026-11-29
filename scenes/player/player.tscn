@@ -11,6 +11,7 @@ script = ExtResource("1_player")
 
 [node name="Visual" type="AnimatedSprite2D" parent="."]
 sprite_frames = ExtResource("2_traveler")
+texture_filter = 1
 animation = "Idle"
 autoplay = true
 position = Vector2(0, -4)
@@ -20,6 +21,7 @@ scale = Vector2(0.333333, 0.333333)
 shape = SubResource("RectangleShape2D_player")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
 position_smoothing_enabled = true
 position_smoothing_speed = 7.0
 limit_left = 0

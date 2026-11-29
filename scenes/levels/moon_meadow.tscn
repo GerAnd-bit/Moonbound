@@ -4,6 +4,17 @@
 [ext_resource type="PackedScene" path="res://scenes/world/meadow_platform.tscn" id="2_platform"]
 [ext_resource type="Script" uid="uid://caor1grsqxhpi" path="res://scripts/systems/moon_meadow.gd" id="3_level"]
 [ext_resource type="PackedScene" path="res://scenes/world/star.tscn" id="4_star"]
+[ext_resource type="Texture2D" uid="uid://dtwcvh0413fcx" path="res://art/backgrounds/bg_sky.png" id="5_sky"]
+[ext_resource type="Texture2D" uid="uid://bwrgmod8d5f38" path="res://art/backgrounds/bg_soil.png" id="6_soil"]
+[ext_resource type="Texture2D" uid="uid://bsqbb2iswot8n" path="res://art/backgrounds/bg_mountains_far.png" id="7_mtns_far"]
+[ext_resource type="Texture2D" uid="uid://dkk8mv7y5i3qx" path="res://art/backgrounds/bg_mountains_near.png" id="8_mtns_near"]
+[ext_resource type="Texture2D" uid="uid://duqhwj74xpvyk" path="res://art/backgrounds/bg_forest_far.png" id="10_forest_far"]
+[ext_resource type="Texture2D" uid="uid://dee1oe0bh241j" path="res://art/backgrounds/bg_forest_near.png" id="11_forest_near"]
+[ext_resource type="Texture2D" uid="uid://cnsmc7qhhmi4l" path="res://art/backgrounds/bg_hills.png" id="12_hills"]
+[ext_resource type="PackedScene" path="res://scenes/world/meadow_platform_b.tscn" id="13_varb"]
+[ext_resource type="PackedScene" path="res://scenes/world/meadow_platform_c.tscn" id="14_varc"]
+[ext_resource type="PackedScene" path="res://scenes/world/meadow_ground.tscn" id="15_ground"]
+[ext_resource type="PackedScene" path="res://scenes/world/meadow_ground_final.tscn" id="16_ground_final"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
 size = Vector2(42, 10)
@@ -14,61 +25,85 @@ size = Vector2(36, 56)
 [node name="MoonMeadow" type="Node2D" unique_id=1233097720]
 script = ExtResource("3_level")
 
-[node name="NightSky" type="Polygon2D" parent="." unique_id=1008187814]
-z_index = -20
-color = Color(0.035, 0.06, 0.15, 1)
-polygon = PackedVector2Array(0, 0, 1900, 0, 1900, 240, 0, 240)
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=-282128186]
+layer = -1
 
-[node name="DistantMountains" type="Polygon2D" parent="."]
-z_index = -14
-color = Color(0.055, 0.11, 0.19, 1)
-polygon = PackedVector2Array(0, 164, 0, 132, 130, 108, 265, 130, 410, 94, 555, 128, 705, 104, 855, 136, 1010, 100, 1165, 132, 1320, 96, 1470, 132, 1625, 106, 1775, 136, 1900, 102, 1900, 164)
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1266325065]
+motion_scale = Vector2(0.05, 0)
+motion_mirroring = Vector2(640, 0)
 
-[node name="DistantRidgeBand" type="Polygon2D" parent="."]
-z_index = -13
-color = Color(0.085, 0.16, 0.25, 1)
-polygon = PackedVector2Array(0, 132, 130, 108, 265, 130, 410, 94, 555, 128, 705, 104, 855, 136, 1010, 100, 1165, 132, 1320, 96, 1470, 132, 1625, 106, 1775, 136, 1900, 102, 1900, 107, 1775, 141, 1625, 111, 1470, 137, 1320, 101, 1165, 137, 1010, 105, 855, 141, 705, 109, 555, 133, 410, 99, 265, 135, 130, 113, 0, 137)
+[node name="Sky" type="TextureRect" parent="ParallaxBackground/SkyLayer" unique_id=1321354662]
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 180.0
+texture = ExtResource("5_sky")
+expand_mode = 1
 
-[node name="FarHills" type="Polygon2D" parent="." unique_id=993880840]
-z_index = -12
-color = Color(0.085, 0.17, 0.27, 1)
-polygon = PackedVector2Array(0, 164, 0, 116, 110, 92, 230, 125, 350, 84, 500, 120, 650, 98, 810, 132, 980, 90, 1140, 122, 1300, 82, 1460, 122, 1620, 94, 1760, 124, 1900, 86, 1900, 164)
+[node name="MountainsFarLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=91122430]
+motion_scale = Vector2(0.15, 0)
+motion_mirroring = Vector2(320, 0)
 
-[node name="FarHillBand" type="Polygon2D" parent="."]
-z_index = -12
-color = Color(0.13, 0.25, 0.35, 1)
-polygon = PackedVector2Array(0, 116, 110, 92, 230, 125, 350, 84, 500, 120, 650, 98, 810, 132, 980, 90, 1140, 122, 1300, 82, 1460, 122, 1620, 94, 1760, 124, 1900, 86, 1900, 90, 1760, 128, 1620, 98, 1460, 126, 1300, 86, 1140, 126, 980, 94, 810, 136, 650, 102, 500, 124, 350, 88, 230, 129, 110, 96, 0, 120)
+[node name="MountainsFar" type="TextureRect" parent="ParallaxBackground/MountainsFarLayer" unique_id=823099966]
+texture_filter = 1
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("7_mtns_far")
+expand_mode = 1
 
-[node name="NearHills" type="Polygon2D" parent="." unique_id=895420138]
-z_index = -11
-color = Color(0.105, 0.23, 0.3, 1)
-polygon = PackedVector2Array(0, 164, 0, 144, 150, 118, 300, 148, 470, 112, 630, 146, 790, 116, 950, 150, 1120, 116, 1280, 146, 1450, 110, 1620, 148, 1770, 116, 1900, 144, 1900, 164)
+[node name="MountainsNearLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1330042654]
+motion_scale = Vector2(0.3, 0)
+motion_mirroring = Vector2(320, 0)
 
-[node name="NearHillBand" type="Polygon2D" parent="."]
-z_index = -11
-color = Color(0.16, 0.32, 0.37, 1)
-polygon = PackedVector2Array(0, 144, 150, 118, 300, 148, 470, 112, 630, 146, 790, 116, 950, 150, 1120, 116, 1280, 146, 1450, 110, 1620, 148, 1770, 116, 1900, 144, 1900, 148, 1770, 120, 1620, 152, 1450, 114, 1280, 150, 1120, 120, 950, 154, 790, 120, 630, 150, 470, 116, 300, 152, 150, 122, 0, 148)
+[node name="MountainsNear" type="TextureRect" parent="ParallaxBackground/MountainsNearLayer" unique_id=991005750]
+texture_filter = 1
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("8_mtns_near")
+expand_mode = 1
 
-[node name="Moon" type="Polygon2D" parent="." unique_id=491830846]
-z_index = -10
-position = Vector2(235, 43)
-color = Color(0.95, 0.91, 0.67, 1)
-polygon = PackedVector2Array(0, -24, 12, -21, 21, -12, 24, 0, 21, 12, 12, 21, 0, 24, -12, 21, -21, 12, -24, 0, -21, -12, -12, -21)
+[node name="ForestFarLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=490130883]
+motion_scale = Vector2(0.45, 0)
+motion_mirroring = Vector2(320, 0)
 
-[node name="CraterLarge" type="Polygon2D" parent="Moon"]
-position = Vector2(-8, -7)
-color = Color(0.73, 0.72, 0.58, 1)
-polygon = PackedVector2Array(-5, -2, -2, -5, 3, -4, 5, -1, 2, 2, -4, 2)
+[node name="ForestFar" type="TextureRect" parent="ParallaxBackground/ForestFarLayer" unique_id=1896383986]
+texture_filter = 1
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("10_forest_far")
+expand_mode = 1
 
-[node name="CraterSmall" type="Polygon2D" parent="Moon"]
-position = Vector2(9, 8)
-color = Color(0.78, 0.76, 0.6, 1)
-polygon = PackedVector2Array(-3, -1, -1, -3, 3, -1, 2, 2, -2, 2)
+[node name="ForestNearLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2105950185]
+motion_scale = Vector2(0.6, 0)
+motion_mirroring = Vector2(320, 0)
 
-[node name="CraterMark" type="Polygon2D" parent="Moon"]
-position = Vector2(5, -14)
-color = Color(0.82, 0.79, 0.62, 1)
-polygon = PackedVector2Array(-2, 0, 3, 0, 2, 2, -2, 2)
+[node name="ForestNear" type="TextureRect" parent="ParallaxBackground/ForestNearLayer" unique_id=1435762200]
+texture_filter = 1
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("11_forest_near")
+expand_mode = 1
+
+[node name="HillsLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=770450888]
+motion_scale = Vector2(0.8, 0)
+motion_mirroring = Vector2(320, 0)
+
+[node name="Hills" type="TextureRect" parent="ParallaxBackground/HillsLayer" unique_id=1424571077]
+texture_filter = 1
+offset_right = 320.0
+offset_bottom = 180.0
+texture = ExtResource("12_hills")
+expand_mode = 1
+
+[node name="SoilLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=44141195]
+motion_mirroring = Vector2(320, 0)
+
+[node name="Soil" type="TextureRect" parent="ParallaxBackground/SoilLayer" unique_id=2026277003]
+texture_filter = 1
+offset_top = 176.0
+offset_right = 320.0
+offset_bottom = 240.0
+texture = ExtResource("6_soil")
+expand_mode = 1
 
 [node name="Star1" type="Polygon2D" parent="." unique_id=178189682]
 z_index = -10
@@ -112,23 +147,413 @@ position = Vector2(1810, 25)
 color = Color(0.6, 0.72, 0.9, 1)
 polygon = PackedVector2Array(0, -3, 1, -1, 2, 0, 1, 1, 0, 3, -1, 1, -2, 0, -1, -1)
 
-[node name="StartGround" parent="." unique_id=485797765 instance=ExtResource("2_platform")]
+[node name="StarDecor1" type="Polygon2D" parent="." unique_id=-282128255]
+z_index = -10
+position = Vector2(30, 34)
+color = Color(0.6, 0.65, 0.78, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor2" type="Polygon2D" parent="." unique_id=-282128254]
+z_index = -10
+position = Vector2(55, 24)
+color = Color(0.5, 0.65, 0.8, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor3" type="Polygon2D" parent="." unique_id=-282128253]
+z_index = -10
+position = Vector2(90, 44)
+color = Color(0.62, 0.62, 0.72, 0.75)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor4" type="Polygon2D" parent="." unique_id=-282128252]
+z_index = -10
+position = Vector2(125, 30)
+color = Color(0.7, 0.72, 0.85, 0.8)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor5" type="Polygon2D" parent="." unique_id=-282128251]
+z_index = -10
+position = Vector2(150, 52)
+color = Color(0.55, 0.68, 0.82, 0.6)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor6" type="Polygon2D" parent="." unique_id=-282128250]
+z_index = -10
+position = Vector2(185, 38)
+color = Color(0.58, 0.58, 0.68, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor7" type="Polygon2D" parent="." unique_id=-282128249]
+z_index = -10
+position = Vector2(220, 22)
+color = Color(0.68, 0.7, 0.82, 0.75)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor8" type="Polygon2D" parent="." unique_id=-282128248]
+z_index = -10
+position = Vector2(255, 56)
+color = Color(0.52, 0.64, 0.78, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor9" type="Polygon2D" parent="." unique_id=-282128247]
+z_index = -10
+position = Vector2(290, 40)
+color = Color(0.6, 0.6, 0.7, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor10" type="Polygon2D" parent="." unique_id=-282128246]
+z_index = -10
+position = Vector2(325, 30)
+color = Color(0.72, 0.75, 0.88, 0.8)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor11" type="Polygon2D" parent="." unique_id=-282128245]
+z_index = -10
+position = Vector2(360, 50)
+color = Color(0.5, 0.62, 0.76, 0.6)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor12" type="Polygon2D" parent="." unique_id=-282128244]
+z_index = -10
+position = Vector2(395, 36)
+color = Color(0.56, 0.56, 0.66, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor13" type="Polygon2D" parent="." unique_id=-282128243]
+z_index = -10
+position = Vector2(430, 20)
+color = Color(0.75, 0.78, 0.9, 0.85)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor14" type="Polygon2D" parent="." unique_id=-282128242]
+z_index = -10
+position = Vector2(465, 44)
+color = Color(0.54, 0.66, 0.8, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor15" type="Polygon2D" parent="." unique_id=-282128241]
+z_index = -10
+position = Vector2(500, 30)
+color = Color(0.62, 0.62, 0.72, 0.75)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor16" type="Polygon2D" parent="." unique_id=-282128240]
+z_index = -10
+position = Vector2(535, 52)
+color = Color(0.48, 0.6, 0.74, 0.55)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor17" type="Polygon2D" parent="." unique_id=-282128239]
+z_index = -10
+position = Vector2(570, 36)
+color = Color(0.6, 0.6, 0.7, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor18" type="Polygon2D" parent="." unique_id=-282128238]
+z_index = -10
+position = Vector2(605, 22)
+color = Color(0.7, 0.72, 0.85, 0.8)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor19" type="Polygon2D" parent="." unique_id=-282128237]
+z_index = -10
+position = Vector2(640, 46)
+color = Color(0.52, 0.64, 0.78, 0.6)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor20" type="Polygon2D" parent="." unique_id=-282128236]
+z_index = -10
+position = Vector2(675, 32)
+color = Color(0.58, 0.58, 0.68, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor21" type="Polygon2D" parent="." unique_id=-282128235]
+z_index = -10
+position = Vector2(710, 20)
+color = Color(0.75, 0.78, 0.9, 0.85)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor22" type="Polygon2D" parent="." unique_id=-282128234]
+z_index = -10
+position = Vector2(745, 48)
+color = Color(0.5, 0.62, 0.76, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor23" type="Polygon2D" parent="." unique_id=-282128233]
+z_index = -10
+position = Vector2(780, 34)
+color = Color(0.65, 0.65, 0.75, 0.75)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor24" type="Polygon2D" parent="." unique_id=-282128232]
+z_index = -10
+position = Vector2(815, 20)
+color = Color(0.72, 0.75, 0.88, 0.8)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor25" type="Polygon2D" parent="." unique_id=-282128230]
+z_index = -10
+position = Vector2(850, 42)
+color = Color(0.56, 0.56, 0.66, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor26" type="Polygon2D" parent="." unique_id=-282128229]
+z_index = -10
+position = Vector2(885, 28)
+color = Color(0.5, 0.65, 0.8, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor27" type="Polygon2D" parent="." unique_id=-282128228]
+z_index = -10
+position = Vector2(920, 40)
+color = Color(0.6, 0.6, 0.7, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor28" type="Polygon2D" parent="." unique_id=-282128227]
+z_index = -10
+position = Vector2(955, 24)
+color = Color(0.75, 0.78, 0.9, 0.8)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor29" type="Polygon2D" parent="." unique_id=-282128226]
+z_index = -10
+position = Vector2(990, 44)
+color = Color(0.52, 0.64, 0.78, 0.6)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor30" type="Polygon2D" parent="." unique_id=-282128225]
+z_index = -10
+position = Vector2(1025, 30)
+color = Color(0.62, 0.62, 0.72, 0.75)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor31" type="Polygon2D" parent="." unique_id=-282128224]
+z_index = -10
+position = Vector2(1060, 20)
+color = Color(0.7, 0.72, 0.85, 0.85)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor32" type="Polygon2D" parent="." unique_id=-282128223]
+z_index = -10
+position = Vector2(1095, 46)
+color = Color(0.48, 0.6, 0.74, 0.55)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor33" type="Polygon2D" parent="." unique_id=-282128222]
+z_index = -10
+position = Vector2(1130, 32)
+color = Color(0.58, 0.58, 0.68, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor34" type="Polygon2D" parent="." unique_id=-282128221]
+z_index = -10
+position = Vector2(1165, 20)
+color = Color(0.75, 0.78, 0.9, 0.85)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor35" type="Polygon2D" parent="." unique_id=-282128220]
+z_index = -10
+position = Vector2(1200, 44)
+color = Color(0.5, 0.62, 0.76, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor36" type="Polygon2D" parent="." unique_id=-282128219]
+z_index = -10
+position = Vector2(1235, 28)
+color = Color(0.65, 0.65, 0.75, 0.75)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor37" type="Polygon2D" parent="." unique_id=-282128218]
+z_index = -10
+position = Vector2(1270, 20)
+color = Color(0.72, 0.75, 0.88, 0.8)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor38" type="Polygon2D" parent="." unique_id=-282128217]
+z_index = -10
+position = Vector2(1305, 42)
+color = Color(0.56, 0.56, 0.66, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor39" type="Polygon2D" parent="." unique_id=-282128216]
+z_index = -10
+position = Vector2(1340, 26)
+color = Color(0.5, 0.65, 0.8, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor40" type="Polygon2D" parent="." unique_id=-282128215]
+z_index = -10
+position = Vector2(1375, 40)
+color = Color(0.6, 0.6, 0.7, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor41" type="Polygon2D" parent="." unique_id=-282128214]
+z_index = -10
+position = Vector2(1410, 20)
+color = Color(0.75, 0.78, 0.9, 0.85)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor42" type="Polygon2D" parent="." unique_id=-282128213]
+z_index = -10
+position = Vector2(1445, 44)
+color = Color(0.48, 0.6, 0.74, 0.55)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor43" type="Polygon2D" parent="." unique_id=-282128212]
+z_index = -10
+position = Vector2(1480, 28)
+color = Color(0.58, 0.58, 0.68, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor44" type="Polygon2D" parent="." unique_id=-282128211]
+z_index = -10
+position = Vector2(1515, 20)
+color = Color(0.75, 0.78, 0.9, 0.85)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor45" type="Polygon2D" parent="." unique_id=-282128210]
+z_index = -10
+position = Vector2(1550, 44)
+color = Color(0.5, 0.62, 0.76, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor46" type="Polygon2D" parent="." unique_id=-282128209]
+z_index = -10
+position = Vector2(1585, 26)
+color = Color(0.65, 0.65, 0.75, 0.75)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor47" type="Polygon2D" parent="." unique_id=-282128208]
+z_index = -10
+position = Vector2(1620, 20)
+color = Color(0.72, 0.75, 0.88, 0.8)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor48" type="Polygon2D" parent="." unique_id=-282128207]
+z_index = -10
+position = Vector2(1655, 42)
+color = Color(0.56, 0.56, 0.66, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor49" type="Polygon2D" parent="." unique_id=-282128206]
+z_index = -10
+position = Vector2(1690, 24)
+color = Color(0.5, 0.65, 0.8, 0.65)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor50" type="Polygon2D" parent="." unique_id=-282128205]
+z_index = -10
+position = Vector2(1725, 40)
+color = Color(0.6, 0.6, 0.7, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor51" type="Polygon2D" parent="." unique_id=-282128204]
+z_index = -10
+position = Vector2(1760, 20)
+color = Color(0.75, 0.78, 0.9, 0.85)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor52" type="Polygon2D" parent="." unique_id=-282128203]
+z_index = -10
+position = Vector2(1795, 44)
+color = Color(0.48, 0.6, 0.74, 0.55)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor53" type="Polygon2D" parent="." unique_id=-282128202]
+z_index = -10
+position = Vector2(1830, 26)
+color = Color(0.58, 0.58, 0.68, 0.7)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor54" type="Polygon2D" parent="." unique_id=-282128201]
+z_index = -10
+position = Vector2(1870, 20)
+color = Color(0.72, 0.75, 0.88, 0.8)
+polygon = PackedVector2Array(0, -1, 1, 0, 0, 1, -1, 0)
+
+[node name="StarDecor55" type="Polygon2D" parent="." unique_id=-282128200]
+z_index = -10
+position = Vector2(190, 16)
+color = Color(0.78, 0.8, 0.9, 0.9)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor56" type="Polygon2D" parent="." unique_id=-282128199]
+z_index = -10
+position = Vector2(520, 14)
+color = Color(0.78, 0.8, 0.9, 0.9)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor57" type="Polygon2D" parent="." unique_id=-282128198]
+z_index = -10
+position = Vector2(890, 16)
+color = Color(0.78, 0.8, 0.9, 0.9)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor58" type="Polygon2D" parent="." unique_id=-282128197]
+z_index = -10
+position = Vector2(1260, 14)
+color = Color(0.78, 0.8, 0.9, 0.9)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor59" type="Polygon2D" parent="." unique_id=-282128196]
+z_index = -10
+position = Vector2(1630, 14)
+color = Color(0.78, 0.8, 0.9, 0.9)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor60" type="Polygon2D" parent="." unique_id=-282128195]
+z_index = -10
+position = Vector2(70, 60)
+color = Color(0.68, 0.7, 0.82, 0.7)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor61" type="Polygon2D" parent="." unique_id=-282128194]
+z_index = -10
+position = Vector2(410, 62)
+color = Color(0.68, 0.7, 0.82, 0.7)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor62" type="Polygon2D" parent="." unique_id=-282128193]
+z_index = -10
+position = Vector2(750, 64)
+color = Color(0.68, 0.7, 0.82, 0.7)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor63" type="Polygon2D" parent="." unique_id=-282128192]
+z_index = -10
+position = Vector2(1090, 62)
+color = Color(0.68, 0.7, 0.82, 0.7)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor64" type="Polygon2D" parent="." unique_id=-282128191]
+z_index = -10
+position = Vector2(1430, 64)
+color = Color(0.68, 0.7, 0.82, 0.7)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StarDecor66" type="Polygon2D" parent="." unique_id=-282128189]
+z_index = -10
+position = Vector2(1770, 60)
+color = Color(0.68, 0.7, 0.82, 0.7)
+polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
+
+[node name="StartGround" parent="." unique_id=485797765 instance=ExtResource("15_ground")]
 position = Vector2(160, 176)
 scale = Vector2(5, 1)
 
-[node name="MeadowGroundA" parent="." unique_id=1122274062 instance=ExtResource("2_platform")]
+[node name="MeadowGroundA" parent="." unique_id=1122274062 instance=ExtResource("15_ground")]
 position = Vector2(500, 176)
 scale = Vector2(4.6875, 1)
 
-[node name="MeadowGroundB" parent="." unique_id=2101051908 instance=ExtResource("2_platform")]
-position = Vector2(850, 176)
+[node name="MeadowGroundB" parent="." unique_id=2101051908 instance=ExtResource("15_ground")]
+position = Vector2(851.00006, 176)
 scale = Vector2(4.6875, 1)
 
-[node name="MeadowGroundC" parent="." unique_id=1680996513 instance=ExtResource("2_platform")]
+[node name="MeadowGroundC" parent="." unique_id=1680996513 instance=ExtResource("15_ground")]
 position = Vector2(1217, 176)
 scale = Vector2(5.09375, 1)
 
-[node name="FinalGround" parent="." unique_id=1474252309 instance=ExtResource("2_platform")]
+[node name="FinalGround" parent="." unique_id=1474252309 instance=ExtResource("16_ground_final")]
 position = Vector2(1665, 176)
 scale = Vector2(7.34375, 1)
 
@@ -136,7 +561,7 @@ scale = Vector2(7.34375, 1)
 position = Vector2(155, 136)
 scale = Vector2(1.5, 1)
 
-[node name="PlatformB" parent="." unique_id=472202344 instance=ExtResource("2_platform")]
+[node name="PlatformB" parent="." unique_id=472202344 instance=ExtResource("13_varb")]
 position = Vector2(295, 108)
 scale = Vector2(1.5, 1)
 
@@ -144,155 +569,288 @@ scale = Vector2(1.5, 1)
 position = Vector2(470, 132)
 scale = Vector2(2, 1)
 
-[node name="PlatformD" parent="." unique_id=287442001 instance=ExtResource("2_platform")]
+[node name="PlatformD" parent="." unique_id=287442001 instance=ExtResource("14_varc")]
 position = Vector2(605, 100)
 scale = Vector2(1.5, 1)
 
 [node name="PlatformE" parent="." unique_id=286231271 instance=ExtResource("2_platform")]
-position = Vector2(760, 132)
+position = Vector2(770, 132)
 scale = Vector2(2, 1)
 
-[node name="PlatformF" parent="." unique_id=2058696675 instance=ExtResource("2_platform")]
+[node name="PlatformF" parent="." unique_id=2058696675 instance=ExtResource("13_varb")]
 position = Vector2(900, 104)
 scale = Vector2(1.5, 1)
 
-[node name="PlatformG" parent="." unique_id=917604229 instance=ExtResource("2_platform")]
+[node name="PlatformG" parent="." unique_id=917604229 instance=ExtResource("14_varc")]
 position = Vector2(1060, 134)
 scale = Vector2(2, 1)
 
-[node name="PlatformH" parent="." unique_id=1880193865 instance=ExtResource("2_platform")]
+[node name="PlatformH" parent="." unique_id=1880193865 instance=ExtResource("13_varb")]
 position = Vector2(1210, 100)
 scale = Vector2(1.5, 1)
 
 [node name="PlatformI" parent="." unique_id=1289682150 instance=ExtResource("2_platform")]
-position = Vector2(1340, 132)
+position = Vector2(1340, 137)
 scale = Vector2(2, 1)
 
 [node name="Hazard" type="Area2D" parent="." unique_id=552927930]
 position = Vector2(965, 159)
 
 [node name="Visual" type="Polygon2D" parent="Hazard" unique_id=1239505903]
+position = Vector2(-23, 5)
 color = Color(0.86, 0.35, 0.46, 1)
-polygon = PackedVector2Array(-21, 5, -15, -5, -8, 5, -2, -5, 5, 5, 12, -5, 21, 5)
+polygon = PackedVector2Array(-21, 5, -15, -5, -8, 5, -2, -5, 1, 0, 5, 5, 12, -5, 14, 1, 21, 5, 13, 5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard" unique_id=2141215675]
+position = Vector2(-24, 6)
 shape = SubResource("RectangleShape2D_hazard")
 
-[node name="Fern1" type="Polygon2D" parent="." unique_id=719208684]
-position = Vector2(85, 164)
-color = Color(0.26, 0.55, 0.39, 1)
-polygon = PackedVector2Array(-7, 0, -4, -15, 0, -5, 4, -16, 7, 0)
-
-[node name="Fern2" type="Polygon2D" parent="." unique_id=881765898]
-position = Vector2(560, 164)
-color = Color(0.26, 0.55, 0.39, 1)
-polygon = PackedVector2Array(-7, 0, -4, -15, 0, -5, 4, -16, 7, 0)
-
-[node name="Fern3" type="Polygon2D" parent="." unique_id=1780927105]
-position = Vector2(1125, 164)
-color = Color(0.26, 0.55, 0.39, 1)
-polygon = PackedVector2Array(-7, 0, -4, -15, 0, -5, 4, -16, 7, 0)
-
-[node name="Fern4" type="Polygon2D" parent="." unique_id=71570339]
-position = Vector2(1545, 164)
-color = Color(0.26, 0.55, 0.39, 1)
-polygon = PackedVector2Array(-7, 0, -4, -15, 0, -5, 4, -16, 7, 0)
-
-[node name="StartGrassCluster" type="Node2D" parent="."]
-position = Vector2(205, 164)
+[node name="EarlyRockCluster" type="Node2D" parent="." unique_id=827703157]
 z_index = -1
-
-[node name="Blades" type="Polygon2D" parent="StartGrassCluster"]
-polygon = PackedVector2Array(-13, 0, -10, -12, -8, -3, -5, -17, -3, -4, 0, -11, 2, -3, 6, -14, 7, -2, 12, -9, 11, 0)
-color = Color(0.2, 0.48, 0.39, 1)
-
-[node name="Highlights" type="Polygon2D" parent="StartGrassCluster"]
-polygon = PackedVector2Array(-10, 0, -8, -8, -7, 0, 0, 0, 2, -7, 3, 0, 7, 0, 9, -6, 10, 0)
-color = Color(0.34, 0.64, 0.46, 1)
-
-[node name="EarlyRockCluster" type="Node2D" parent="."]
 position = Vector2(430, 164)
-z_index = -1
 
-[node name="LargeRock" type="Polygon2D" parent="EarlyRockCluster"]
-polygon = PackedVector2Array(-12, 0, -10, -7, -5, -10, 1, -8, 4, -3, 3, 0)
+[node name="LargeRock" type="Polygon2D" parent="EarlyRockCluster" unique_id=1237471611]
 color = Color(0.16, 0.29, 0.35, 1)
+polygon = PackedVector2Array(-12, 0, -10, -7, -5, -10, 1, -8, 4, -3, 3, 0)
 
-[node name="RockHighlight" type="Polygon2D" parent="EarlyRockCluster"]
-polygon = PackedVector2Array(-8, -6, -4, -8, 0, -6, -4, -4)
+[node name="RockHighlight" type="Polygon2D" parent="EarlyRockCluster" unique_id=623316901]
 color = Color(0.28, 0.43, 0.47, 1)
+polygon = PackedVector2Array(-8, -6, -4, -8, 0, -6, -4, -4)
 
-[node name="SmallRock" type="Polygon2D" parent="EarlyRockCluster"]
-polygon = PackedVector2Array(6, 0, 8, -4, 13, -3, 15, 0)
+[node name="SmallRock" type="Polygon2D" parent="EarlyRockCluster" unique_id=1689477947]
 color = Color(0.19, 0.33, 0.39, 1)
+polygon = PackedVector2Array(6, 0, 8, -4, 13, -3, 15, 0)
 
-[node name="MidShrub" type="Node2D" parent="."]
+[node name="MidShrub" type="Node2D" parent="." unique_id=893558828]
+z_index = -1
 position = Vector2(735, 164)
+
+[node name="LatePlantCluster" type="Node2D" parent="." unique_id=827679354]
 z_index = -1
-
-[node name="Foliage" type="Polygon2D" parent="MidShrub"]
-polygon = PackedVector2Array(-14, 0, -13, -9, -8, -13, -4, -10, 0, -17, 5, -11, 10, -13, 14, -7, 14, 0)
-color = Color(0.14, 0.35, 0.34, 1)
-
-[node name="Leaves" type="Polygon2D" parent="MidShrub"]
-polygon = PackedVector2Array(-10, -4, -7, -9, -4, -5, 0, -12, 4, -6, 8, -9, 11, -4, 10, 0, -10, 0)
-color = Color(0.24, 0.52, 0.4, 1)
-
-[node name="MeadowGrassPatch" type="Node2D" parent="."]
-position = Vector2(825, 164)
-z_index = -1
-
-[node name="Blades" type="Polygon2D" parent="MeadowGrassPatch"]
-polygon = PackedVector2Array(-15, 0, -13, -8, -10, -2, -7, -13, -5, -3, -1, -9, 1, -2, 5, -15, 7, -3, 11, -10, 10, 0)
-color = Color(0.17, 0.42, 0.38, 1)
-
-[node name="TipHighlights" type="Polygon2D" parent="MeadowGrassPatch"]
-polygon = PackedVector2Array(-13, 0, -12, -5, -11, 0, -7, 0, -6, -9, -5, 0, 5, 0, 6, -10, 7, 0)
-color = Color(0.31, 0.61, 0.45, 1)
-
-[node name="LatePlantCluster" type="Node2D" parent="."]
 position = Vector2(1110, 164)
+
+[node name="LateRockCluster" type="Node2D" parent="." unique_id=660241907]
 z_index = -1
-
-[node name="Leaves" type="Polygon2D" parent="LatePlantCluster"]
-polygon = PackedVector2Array(-12, 0, -9, -14, -5, -5, -2, -18, 2, -6, 7, -13, 8, -3, 13, -8, 11, 0)
-color = Color(0.18, 0.43, 0.39, 1)
-
-[node name="CyanLeaves" type="Polygon2D" parent="LatePlantCluster"]
-polygon = PackedVector2Array(-8, 0, -7, -8, -5, 0, -1, 0, 0, -11, 2, 0, 7, 0, 9, -6, 10, 0)
-color = Color(0.27, 0.56, 0.51, 1)
-
-[node name="LateRockCluster" type="Node2D" parent="."]
 position = Vector2(1260, 164)
-z_index = -1
 
-[node name="RockA" type="Polygon2D" parent="LateRockCluster"]
-polygon = PackedVector2Array(-13, 0, -11, -5, -6, -8, -1, -5, 0, 0)
+[node name="RockA" type="Polygon2D" parent="LateRockCluster" unique_id=1000107820]
 color = Color(0.15, 0.28, 0.35, 1)
+polygon = PackedVector2Array(-13, 0, -11, -5, -6, -8, -1, -5, 0, 0)
 
-[node name="RockB" type="Polygon2D" parent="LateRockCluster"]
-polygon = PackedVector2Array(2, 0, 4, -4, 9, -5, 13, -2, 13, 0)
+[node name="RockB" type="Polygon2D" parent="LateRockCluster" unique_id=781265772]
 color = Color(0.21, 0.37, 0.42, 1)
+polygon = PackedVector2Array(2, 0, 4, -4, 9, -5, 13, -2, 13, 0)
 
-[node name="FinalShrub" type="Node2D" parent="."]
+[node name="FinalShrub" type="Node2D" parent="." unique_id=1419291528]
+z_index = -1
 position = Vector2(1685, 164)
+
+[node name="M31FlowerPatchStart" type="Node2D" parent="." unique_id=900000001]
 z_index = -1
+position = Vector2(170, 164)
 
-[node name="Foliage" type="Polygon2D" parent="FinalShrub"]
-polygon = PackedVector2Array(-16, 0, -14, -8, -10, -12, -6, -8, -2, -17, 3, -10, 7, -15, 12, -7, 15, 0)
-color = Color(0.14, 0.34, 0.33, 1)
+[node name="Tuft" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000002]
+position = Vector2(0, 0)
+color = Color(0.172549, 0.462745, 0.274510, 1)
+polygon = PackedVector2Array(-6, 0, -5, -3, -4, 0, -3, -5, -2, -1, -1, -6, 0, -2, 1, -4, 2, 0, 3, -5, 4, -1, 5, -3, 6, 0)
 
-[node name="LeafFaces" type="Polygon2D" parent="FinalShrub"]
-polygon = PackedVector2Array(-11, -3, -8, -8, -5, -4, -1, -12, 2, -5, 7, -10, 11, -3, 10, 0, -11, 0)
-color = Color(0.25, 0.5, 0.39, 1)
+[node name="TuftHi" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000003]
+position = Vector2(0, 0)
+color = Color(0.321569, 0.658824, 0.400000, 1)
+polygon = PackedVector2Array(-4, -1, -3, -3, -2, -1, -1, -4, 0, -1, 1, -3, 2, -1)
 
-[node name="ExitGrass" type="Node2D" parent="."]
-position = Vector2(1760, 164)
+[node name="FlowerA_Petals" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000004]
+position = Vector2(-9, 0)
+color = Color(0.909804, 0.886275, 0.666667, 1)
+polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
+
+[node name="FlowerA_Center" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000005]
+position = Vector2(-9, 0)
+color = Color(0.941176, 0.784314, 0.352941, 1)
+polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
+
+[node name="FlowerB_Petals" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000006]
+position = Vector2(1, 0)
+color = Color(0.839216, 0.815686, 0.925490, 1)
+polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
+
+[node name="FlowerB_Center" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000007]
+position = Vector2(1, 0)
+color = Color(0.941176, 0.784314, 0.352941, 1)
+polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
+
+[node name="FlowerC_Petals" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000008]
+position = Vector2(9, 0)
+color = Color(0.909804, 0.886275, 0.666667, 1)
+polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
+
+[node name="FlowerC_Center" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000009]
+position = Vector2(9, 0)
+color = Color(0.941176, 0.784314, 0.352941, 1)
+polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
+
+[node name="M31RockGroupStart" type="Node2D" parent="." unique_id=900000010]
 z_index = -1
+position = Vector2(285, 164)
 
-[node name="Blades" type="Polygon2D" parent="ExitGrass"]
-polygon = PackedVector2Array(-11, 0, -9, -13, -6, -3, -2, -10, 0, -3, 4, -16, 6, -3, 10, -9, 9, 0)
-color = Color(0.22, 0.5, 0.4, 1)
+[node name="RockLarge" type="Polygon2D" parent="M31RockGroupStart" unique_id=900000011]
+position = Vector2(0, 0)
+color = Color(0.235294, 0.274510, 0.376471, 1)
+polygon = PackedVector2Array(-7, 0, -7, -3, -5, -6, -1, -8, 3, -6, 6, -3, 7, 0)
+
+[node name="RockLargeHi" type="Polygon2D" parent="M31RockGroupStart" unique_id=900000012]
+position = Vector2(0, 0)
+color = Color(0.337255, 0.392157, 0.509804, 1)
+polygon = PackedVector2Array(-5, -5, -2, -7, 1, -6, -1, -4)
+
+[node name="RockSmall" type="Polygon2D" parent="M31RockGroupStart" unique_id=900000013]
+position = Vector2(12, 0)
+color = Color(0.156863, 0.188235, 0.274510, 1)
+polygon = PackedVector2Array(-4, 0, -4, -2, -2, -4, 1, -4, 3, -2, 4, 0)
+
+[node name="Plant" type="Polygon2D" parent="M31RockGroupStart" unique_id=900000014]
+position = Vector2(-11, 0)
+color = Color(0.133333, 0.329412, 0.227451, 1)
+polygon = PackedVector2Array(-4, 0, -3, -3, -2, -1, -1, -5, 0, -2, 1, -6, 2, -1, 3, -4, 4, 0)
+
+[node name="M31BushGroupA" type="Node2D" parent="." unique_id=900000015]
+z_index = -1
+position = Vector2(590, 164)
+
+[node name="Bush" type="Polygon2D" parent="M31BushGroupA" unique_id=900000016]
+position = Vector2(0, 0)
+color = Color(0.094118, 0.258824, 0.180392, 1)
+polygon = PackedVector2Array(-10, 0, -9, -4, -7, -7, -4, -9, 0, -10, 4, -9, 7, -7, 9, -4, 10, 0)
+
+[node name="BushHi" type="Polygon2D" parent="M31BushGroupA" unique_id=900000017]
+position = Vector2(0, 0)
+color = Color(0.172549, 0.462745, 0.274510, 1)
+polygon = PackedVector2Array(-7, -4, -5, -6, -2, -7, 1, -6, -1, -4)
+
+[node name="RockSmall" type="Polygon2D" parent="M31BushGroupA" unique_id=900000018]
+position = Vector2(-15, 0)
+color = Color(0.235294, 0.274510, 0.376471, 1)
+polygon = PackedVector2Array(-4, 0, -4, -2, -2, -4, 1, -4, 3, -2, 4, 0)
+
+[node name="M31DenseGrassB" type="Node2D" parent="." unique_id=900000019]
+z_index = -1
+position = Vector2(900, 164)
+
+[node name="TuftBig" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000020]
+position = Vector2(0, 0)
+color = Color(0.172549, 0.462745, 0.274510, 1)
+polygon = PackedVector2Array(-9, 0, -7, -4, -6, -1, -4, -7, -3, -2, -1, -9, 0, -3, 2, -6, 3, -1, 5, -8, 6, -2, 8, -4, 9, 0)
+
+[node name="TuftBigHi" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000021]
+position = Vector2(0, 0)
+color = Color(0.321569, 0.658824, 0.400000, 1)
+polygon = PackedVector2Array(-6, -2, -4, -5, -3, -2, -1, -6, 0, -2, 2, -4, 3, -1, 5, -5)
+
+[node name="FlowerA_Petals" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000022]
+position = Vector2(-8, 0)
+color = Color(0.909804, 0.886275, 0.666667, 1)
+polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
+
+[node name="FlowerA_Center" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000023]
+position = Vector2(-8, 0)
+color = Color(0.941176, 0.784314, 0.352941, 1)
+polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
+
+[node name="FlowerB_Petals" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000024]
+position = Vector2(8, 0)
+color = Color(0.839216, 0.815686, 0.925490, 1)
+polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
+
+[node name="FlowerB_Center" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000025]
+position = Vector2(8, 0)
+color = Color(0.941176, 0.784314, 0.352941, 1)
+polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
+
+[node name="M31PlantGroupC" type="Node2D" parent="." unique_id=900000026]
+z_index = -1
+position = Vector2(1150, 164)
+
+[node name="Plant" type="Polygon2D" parent="M31PlantGroupC" unique_id=900000027]
+position = Vector2(0, 0)
+color = Color(0.133333, 0.329412, 0.227451, 1)
+polygon = PackedVector2Array(-4, 0, -3, -3, -2, -1, -1, -5, 0, -2, 1, -6, 2, -1, 3, -4, 4, 0)
+
+[node name="RockSmall" type="Polygon2D" parent="M31PlantGroupC" unique_id=900000028]
+position = Vector2(10, 0)
+color = Color(0.235294, 0.274510, 0.376471, 1)
+polygon = PackedVector2Array(-4, 0, -4, -2, -2, -4, 1, -4, 3, -2, 4, 0)
+
+[node name="Tuft" type="Polygon2D" parent="M31PlantGroupC" unique_id=900000029]
+position = Vector2(-11, 0)
+color = Color(0.094118, 0.258824, 0.180392, 1)
+polygon = PackedVector2Array(-6, 0, -5, -3, -4, 0, -3, -5, -2, -1, -1, -6, 0, -2, 1, -4, 2, 0, 3, -5, 4, -1, 5, -3, 6, 0)
+
+[node name="M31FlowerPatchFinal" type="Node2D" parent="." unique_id=900000030]
+z_index = -1
+position = Vector2(1600, 164)
+
+[node name="FlowerA_Petals" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000031]
+position = Vector2(-9, 0)
+color = Color(0.909804, 0.886275, 0.666667, 1)
+polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
+
+[node name="FlowerA_Center" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000032]
+position = Vector2(-9, 0)
+color = Color(0.941176, 0.784314, 0.352941, 1)
+polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
+
+[node name="FlowerB_Petals" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000033]
+position = Vector2(2, 0)
+color = Color(0.839216, 0.815686, 0.925490, 1)
+polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
+
+[node name="FlowerB_Center" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000034]
+position = Vector2(2, 0)
+color = Color(0.941176, 0.784314, 0.352941, 1)
+polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
+
+[node name="FlowerC_Petals" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000035]
+position = Vector2(11, 0)
+color = Color(0.909804, 0.886275, 0.666667, 1)
+polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
+
+[node name="FlowerC_Center" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000036]
+position = Vector2(11, 0)
+color = Color(0.941176, 0.784314, 0.352941, 1)
+polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
+
+[node name="Plant" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000037]
+position = Vector2(-16, 0)
+color = Color(0.133333, 0.329412, 0.227451, 1)
+polygon = PackedVector2Array(-4, 0, -3, -3, -2, -1, -1, -5, 0, -2, 1, -6, 2, -1, 3, -4, 4, 0)
+
+[node name="M31PlatformTuftB" type="Node2D" parent="." unique_id=900000038]
+z_index = -1
+position = Vector2(788, 82)
+
+[node name="Tuft" type="Polygon2D" parent="M31PlatformTuftB" unique_id=900000039]
+position = Vector2(0, 0)
+color = Color(0.172549, 0.462745, 0.274510, 1)
+polygon = PackedVector2Array(-6, 0, -5, -3, -4, 0, -3, -5, -2, -1, -1, -6, 0, -2, 1, -4, 2, 0, 3, -5, 4, -1, 5, -3, 6, 0)
+
+[node name="TuftHi" type="Polygon2D" parent="M31PlatformTuftB" unique_id=900000040]
+position = Vector2(0, 0)
+color = Color(0.321569, 0.658824, 0.400000, 1)
+polygon = PackedVector2Array(-4, -1, -3, -3, -2, -1, -1, -4, 0, -1, 1, -3, 2, -1)
+
+[node name="M31PlatformTuftC" type="Node2D" parent="." unique_id=900000041]
+z_index = -1
+position = Vector2(1162, 52)
+
+[node name="Tuft" type="Polygon2D" parent="M31PlatformTuftC" unique_id=900000042]
+position = Vector2(0, 0)
+color = Color(0.172549, 0.462745, 0.274510, 1)
+polygon = PackedVector2Array(-6, 0, -5, -3, -4, 0, -3, -5, -2, -1, -1, -6, 0, -2, 1, -4, 2, 0, 3, -5, 4, -1, 5, -3, 6, 0)
+
+[node name="TuftHi" type="Polygon2D" parent="M31PlatformTuftC" unique_id=900000043]
+position = Vector2(0, 0)
+color = Color(0.321569, 0.658824, 0.400000, 1)
+polygon = PackedVector2Array(-4, -1, -3, -3, -2, -1, -1, -4, 0, -1, 1, -3, 2, -1)
 
 [node name="ExitMarker" type="Node2D" parent="." unique_id=1892421023]
 position = Vector2(1810, 164)
@@ -352,61 +910,61 @@ position = Vector2(64, 156)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420110770]
 
 [node name="StarCounter" type="Label" parent="CanvasLayer" unique_id=1112556070]
-offset_left = 8.0
-offset_top = 7.0
-offset_right = 110.0
-offset_bottom = 24.0
+offset_left = 24.0
+offset_top = 21.0
+offset_right = 330.0
+offset_bottom = 72.0
 theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_font_sizes/font_size = 12
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 36
 text = "Stars: 0/10"
 
 [node name="CompletionPanel" type="Control" parent="CanvasLayer" unique_id=1501593586]
 visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_left = 43.0
-offset_top = 48.0
-offset_right = 277.0
-offset_bottom = 132.0
+offset_left = 129.0
+offset_top = 144.0
+offset_right = 831.0
+offset_bottom = 396.0
 mouse_filter = 2
 
 [node name="Background" type="ColorRect" parent="CanvasLayer/CompletionPanel" unique_id=1162531514]
 layout_mode = 0
-offset_right = 234.0
-offset_bottom = 84.0
+offset_right = 702.0
+offset_bottom = 252.0
 color = Color(0.08, 0.12, 0.25, 0.96)
 
 [node name="Title" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=1760479556]
 layout_mode = 0
-offset_left = 35.0
-offset_top = 12.0
-offset_right = 200.0
-offset_bottom = 33.0
+offset_left = 105.0
+offset_top = 36.0
+offset_right = 600.0
+offset_bottom = 99.0
 theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 54
 text = "Level Complete!"
 
 [node name="StarsCollected" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=409016762]
 layout_mode = 0
-offset_left = 52.0
-offset_top = 39.0
-offset_right = 190.0
-offset_bottom = 55.0
+offset_left = 156.0
+offset_top = 117.0
+offset_right = 570.0
+offset_bottom = 165.0
 theme_override_colors/font_color = Color(0.78, 0.84, 1, 1)
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 30
 text = "Stars Collected: 0/10"
 
 [node name="RestartHint" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=1559526493]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 61.0
-offset_right = 190.0
-offset_bottom = 75.0
+offset_left = 150.0
+offset_top = 183.0
+offset_right = 570.0
+offset_bottom = 225.0
 theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 24
 text = "Press R to restart"
 
 [connection signal="body_entered" from="Hazard" to="." method="_on_hazard_body_entered"]
