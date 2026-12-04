@@ -1,0 +1,613 @@
+[gd_scene format=3 uid="uid://bv41x2obt6bu5"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/world/forest_platform.tscn" id="2_platform"]
+[ext_resource type="Script" uid="uid://coxop5meweu2b" path="res://scripts/systems/whispering_woods.gd" id="3_level"]
+[ext_resource type="PackedScene" path="res://scenes/world/star.tscn" id="4_star"]
+[ext_resource type="Texture2D" uid="uid://028rd7w4lu28" path="res://art/backgrounds/bg_sky_forest.png" id="5_sky"]
+[ext_resource type="Texture2D" uid="uid://bkhcdohw6g8fq" path="res://art/backgrounds/bg_distant_forest.png" id="7_mtns_far"]
+[ext_resource type="Texture2D" uid="uid://cgs4u4c6oip15" path="res://art/backgrounds/bg_far_forest.png" id="8_mtns_near"]
+[ext_resource type="Texture2D" uid="uid://by6hrn3oad62j" path="res://art/backgrounds/bg_mid_forest.png" id="10_forest_far"]
+[ext_resource type="Texture2D" uid="uid://dd5whmc71h0iu" path="res://art/backgrounds/bg_near_forest.png" id="11_forest_near"]
+[ext_resource type="PackedScene" path="res://scenes/world/forest_platform_b.tscn" id="13_varb"]
+[ext_resource type="PackedScene" path="res://scenes/world/forest_platform_c.tscn" id="14_varc"]
+[ext_resource type="PackedScene" path="res://scenes/world/forest_ground.tscn" id="15_ground"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boar.tscn" id="17_boar"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bat.tscn" id="18_bat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spider.tscn" id="19_spider"]
+[ext_resource type="Texture2D" uid="uid://cyo2wm3p4jecp" path="res://art/sprites/environment/cactus.png" id="20_cactus"]
+[ext_resource type="Texture2D" uid="uid://b57qiwj1wdwa4" path="res://art/sprites/environment/spikes.png" id="21_spikes"]
+[ext_resource type="Texture2D" uid="uid://cw1ww3e20rh6f" path="res://art/sprites/environment/flower.png" id="22_flower"]
+[ext_resource type="Texture2D" uid="uid://du2x6lbyyftad" path="res://art/sprites/environment/grass.png" id="23_grass"]
+[ext_resource type="Texture2D" uid="uid://dwotb180j1i2" path="res://art/sprites/environment/fern.png" id="24_fern"]
+[ext_resource type="Texture2D" uid="uid://c1f1epv4vtyui" path="res://art/sprites/environment/mushroom.png" id="25_mushroom"]
+[ext_resource type="Texture2D" uid="uid://bm22dcooldgd7" path="res://art/sprites/environment/moss.png" id="26_moss"]
+[ext_resource type="Texture2D" uid="uid://re5j2815cw7n" path="res://art/sprites/environment/vine.png" id="27_vine"]
+[ext_resource type="Texture2D" uid="uid://ctf444n6bipel" path="res://art/sprites/environment/bush.png" id="28_bush"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
+size = Vector2(26, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(24, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(36, 56)
+
+[node name="WhisperingWoods" type="Node2D" unique_id=1159206750]
+script = ExtResource("3_level")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1512723551]
+layer = -1
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=564771710]
+motion_scale = Vector2(0.05, 0)
+motion_mirroring = Vector2(640, 0)
+
+[node name="Sky" type="TextureRect" parent="ParallaxBackground/SkyLayer" unique_id=1020865577]
+texture_filter = 1
+offset_right = 1920.0
+offset_bottom = 540.0
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("5_sky")
+expand_mode = 1
+
+[node name="DistantLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1944741]
+motion_scale = Vector2(0.12, 0)
+motion_mirroring = Vector2(320, 0)
+
+[node name="DistantForest" type="TextureRect" parent="ParallaxBackground/DistantLayer" unique_id=1435625560]
+texture_filter = 1
+offset_right = 960.0
+offset_bottom = 540.0
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("7_mtns_far")
+expand_mode = 1
+
+[node name="FarLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2139692661]
+motion_scale = Vector2(0.25, 0)
+motion_mirroring = Vector2(320, 0)
+
+[node name="FarForest" type="TextureRect" parent="ParallaxBackground/FarLayer" unique_id=1254364943]
+texture_filter = 1
+offset_right = 960.0
+offset_bottom = 540.0
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("8_mtns_near")
+expand_mode = 1
+
+[node name="MidLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=291929577]
+motion_scale = Vector2(0.45, 0)
+motion_mirroring = Vector2(320, 0)
+
+[node name="MidForest" type="TextureRect" parent="ParallaxBackground/MidLayer" unique_id=1363480697]
+texture_filter = 1
+offset_right = 960.0
+offset_bottom = 540.0
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("10_forest_far")
+expand_mode = 1
+
+[node name="NearLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=62210894]
+motion_scale = Vector2(0.7, 0)
+motion_mirroring = Vector2(320, 0)
+
+[node name="NearForest" type="TextureRect" parent="ParallaxBackground/NearLayer" unique_id=776290205]
+texture_filter = 1
+offset_right = 960.0
+offset_bottom = 540.0
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("11_forest_near")
+expand_mode = 1
+
+[node name="SoilBack" type="Polygon2D" parent="." unique_id=927964265]
+z_index = -4
+position = Vector2(142, 2)
+color = Color(0.078, 0.067, 0.055, 1)
+polygon = PackedVector2Array(-140, 588, 1140, 588, 1140, 800, -140, 800, -140, 691)
+
+[node name="SoilTop" type="Polygon2D" parent="." unique_id=143825877]
+z_index = -3
+position = Vector2(100.265656, 0)
+scale = Vector2(0.6304687, 1)
+color = Color(0.11, 0.094, 0.078, 1)
+polygon = PackedVector2Array(-140, 588, 1140, 588, 1140, 600, -140, 600, -140, 596)
+
+[node name="SoilRootA" type="Polygon2D" parent="." unique_id=402601216]
+z_index = -3
+position = Vector2(247.16891, 619.2143)
+color = Color(0.06, 0.052, 0.043, 1)
+polygon = PackedVector2Array(120, 602, 300, 606, 470, 630, 299, 611, 233.5722, 610.5238, 120, 608)
+
+[node name="SoilRootB" type="Polygon2D" parent="." unique_id=1917503797]
+z_index = -3
+position = Vector2(-321, 0)
+color = Color(0.06, 0.052, 0.043, 1)
+polygon = PackedVector2Array(700, 604, 880, 600, 1000, 626, 880, 610, 700, 610)
+
+[node name="Ground2" parent="." unique_id=55443691 instance=ExtResource("15_ground")]
+position = Vector2(161, 594)
+scale = Vector2(5, 1)
+
+[node name="Ground3" parent="." unique_id=275590710 instance=ExtResource("15_ground")]
+position = Vector2(522, 600)
+scale = Vector2(5.625, 1)
+
+[node name="A1" parent="." unique_id=15738430 instance=ExtResource("2_platform")]
+position = Vector2(787, 573)
+scale = Vector2(1.5, 1)
+
+[node name="A2" parent="." unique_id=362904938 instance=ExtResource("13_varb")]
+position = Vector2(1092, 508)
+scale = Vector2(1.5, 1)
+
+[node name="A3" parent="." unique_id=977014225 instance=ExtResource("14_varc")]
+position = Vector2(822.00006, 444)
+scale = Vector2(1.5, 1)
+
+[node name="A4" parent="." unique_id=2066356226 instance=ExtResource("2_platform")]
+position = Vector2(943, 542)
+scale = Vector2(2, 1)
+
+[node name="Node2D" type="Node2D" parent="A4" unique_id=1390718031]
+position = Vector2(50.50003, 2)
+
+[node name="E1" parent="." unique_id=1921445091 instance=ExtResource("13_varb")]
+position = Vector2(1292, 536)
+scale = Vector2(3, 1)
+
+[node name="B1" parent="." unique_id=434413504 instance=ExtResource("14_varc")]
+position = Vector2(957, 414)
+scale = Vector2(1.5, 1)
+
+[node name="B2" parent="." unique_id=972684009 instance=ExtResource("2_platform")]
+position = Vector2(1084, 390)
+scale = Vector2(1.5, 1)
+
+[node name="B3" parent="." unique_id=2011334933 instance=ExtResource("13_varb")]
+position = Vector2(803, 331)
+scale = Vector2(1.5, 1)
+
+[node name="B4" parent="." unique_id=1721902589 instance=ExtResource("14_varc")]
+position = Vector2(954, 296)
+scale = Vector2(2, 1)
+
+[node name="B5" parent="." unique_id=782308539 instance=ExtResource("2_platform")]
+position = Vector2(942, 479)
+scale = Vector2(1.5, 1)
+
+[node name="C1" parent="." unique_id=85205497 instance=ExtResource("13_varb")]
+position = Vector2(1530, 511)
+scale = Vector2(2, 1)
+
+[node name="C2" parent="." unique_id=1746417887 instance=ExtResource("14_varc")]
+position = Vector2(950, 354)
+scale = Vector2(1.5, 1)
+
+[node name="D1" parent="." unique_id=496704834 instance=ExtResource("2_platform")]
+position = Vector2(1329, 304)
+scale = Vector2(1.5, 1)
+
+[node name="D2" parent="." unique_id=1907305372 instance=ExtResource("13_varb")]
+position = Vector2(1449, 276)
+scale = Vector2(2, 1)
+
+[node name="D3" parent="." unique_id=844544422 instance=ExtResource("14_varc")]
+position = Vector2(1636, 446)
+scale = Vector2(2, 1)
+
+[node name="O1" parent="." unique_id=906783544 instance=ExtResource("2_platform")]
+position = Vector2(1108, 269)
+scale = Vector2(1.5, 1)
+
+[node name="O2" parent="." unique_id=1424153898 instance=ExtResource("13_varb")]
+position = Vector2(1236, 233)
+scale = Vector2(1.5, 1)
+
+[node name="Star1" parent="." unique_id=1566073555 instance=ExtResource("4_star")]
+position = Vector2(334, 557)
+
+[node name="Star2" parent="." unique_id=451536119 instance=ExtResource("4_star")]
+position = Vector2(714, 532)
+
+[node name="Star3" parent="." unique_id=132772270 instance=ExtResource("4_star")]
+position = Vector2(761, 403)
+
+[node name="Star4" parent="." unique_id=1094349648 instance=ExtResource("4_star")]
+position = Vector2(1155, 343)
+
+[node name="Star5" parent="." unique_id=852697263 instance=ExtResource("4_star")]
+position = Vector2(870, 246)
+
+[node name="Star6" parent="." unique_id=1557436299 instance=ExtResource("4_star")]
+position = Vector2(1319, 180)
+
+[node name="Star7" parent="." unique_id=426337519 instance=ExtResource("4_star")]
+position = Vector2(1039, 246)
+
+[node name="Star8" parent="." unique_id=582436634 instance=ExtResource("4_star")]
+position = Vector2(1449, 246)
+
+[node name="Hazard" type="Area2D" parent="." unique_id=1201775767]
+position = Vector2(387, 586)
+
+[node name="Visual" type="Sprite2D" parent="Hazard" unique_id=1559631905]
+texture_filter = 1
+position = Vector2(23, 3)
+texture = ExtResource("21_spikes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard" unique_id=1371476163]
+position = Vector2(23, 3)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Hazard2" type="Area2D" parent="." unique_id=1838455612]
+position = Vector2(828, 306)
+
+[node name="Visual" type="Sprite2D" parent="Hazard2" unique_id=1830553123]
+texture_filter = 1
+position = Vector2(-27, 13)
+texture = ExtResource("20_cactus")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard2" unique_id=266481063]
+position = Vector2(-27, 13)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Hazard3" type="Area2D" parent="." unique_id=1670820614]
+position = Vector2(1449, 259)
+
+[node name="Visual" type="Sprite2D" parent="Hazard3" unique_id=1086991094]
+texture_filter = 1
+position = Vector2(-24, 6)
+texture = ExtResource("21_spikes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard3" unique_id=2120607634]
+position = Vector2(-24, 6)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Checkpoint" type="Area2D" parent="." unique_id=1958622366]
+position = Vector2(1084, 376)
+
+[node name="Base" type="Polygon2D" parent="Checkpoint" unique_id=118570705]
+color = Color(0.24, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-12, 8, -8, 2, 8, 2, 12, 8)
+
+[node name="Marker" type="Polygon2D" parent="Checkpoint" unique_id=782428947]
+color = Color(0.35, 0.33, 0.3, 1)
+polygon = PackedVector2Array(-3, 2, -3, -22, 0, -26, 3, -22, 3, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoint" unique_id=758789277]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="ExitMarker" type="Node2D" parent="." unique_id=420893772]
+position = Vector2(1676, 440)
+
+[node name="Post" type="Polygon2D" parent="ExitMarker" unique_id=1453094505]
+color = Color(0.6, 0.47, 0.3, 1)
+polygon = PackedVector2Array(-3, 0, 3, 0, 3, -44, -3, -44)
+
+[node name="Flag" type="Polygon2D" parent="ExitMarker" unique_id=1862939394]
+color = Color(0.69, 0.58, 0.98, 1)
+polygon = PackedVector2Array(3, -43, 34, -36, 3, -26)
+
+[node name="Glow" type="Polygon2D" parent="ExitMarker" unique_id=1601606501]
+position = Vector2(18, 0)
+color = Color(1, 0.88, 0.4, 1)
+polygon = PackedVector2Array(0, -31, 5, -26, 0, -21, -5, -26)
+
+[node name="ExitTrigger" type="Area2D" parent="." unique_id=566286360]
+position = Vector2(1676, 416)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTrigger" unique_id=1609788734]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Spider" parent="." unique_id=1967130023 instance=ExtResource("19_spider")]
+position = Vector2(954, 304)
+
+[node name="Hazard4" type="Area2D" parent="." unique_id=1454058745]
+position = Vector2(1350, 525)
+
+[node name="Visual" type="Sprite2D" parent="Hazard4" unique_id=1806791790]
+texture_filter = 1
+texture = ExtResource("21_spikes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard4" unique_id=1070800585]
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Hazard5" type="Area2D" parent="." unique_id=871234271]
+position = Vector2(1500, 500)
+
+[node name="Visual" type="Sprite2D" parent="Hazard5" unique_id=236524732]
+texture_filter = 1
+position = Vector2(0, -3)
+texture = ExtResource("20_cactus")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard5" unique_id=1185356819]
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Hazard6" type="Area2D" parent="." unique_id=43463350]
+position = Vector2(900, 531)
+
+[node name="Visual" type="Sprite2D" parent="Hazard6" unique_id=654016329]
+texture_filter = 1
+position = Vector2(34.5, 0)
+scale = Vector2(0.64285713, 1)
+texture = ExtResource("21_spikes")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard6" unique_id=2098513109]
+position = Vector2(35, 0)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Deco1" type="Sprite2D" parent="." unique_id=1792166169]
+texture_filter = 1
+position = Vector2(760, 558)
+texture = ExtResource("22_flower")
+centered = false
+
+[node name="Deco2" type="Sprite2D" parent="." unique_id=1420217324]
+texture_filter = 1
+position = Vector2(815, 560)
+texture = ExtResource("23_grass")
+centered = false
+
+[node name="Deco3" type="Sprite2D" parent="." unique_id=656939839]
+texture_filter = 1
+position = Vector2(905, 525)
+texture = ExtResource("24_fern")
+centered = false
+
+[node name="Deco4" type="Sprite2D" parent="." unique_id=161015430]
+texture_filter = 1
+position = Vector2(985, 529)
+texture = ExtResource("25_mushroom")
+centered = false
+
+[node name="Deco5" type="Sprite2D" parent="." unique_id=2009700031]
+texture_filter = 1
+position = Vector2(930, 401)
+texture = ExtResource("23_grass")
+centered = false
+
+[node name="Deco6" type="Sprite2D" parent="." unique_id=1612336277]
+texture_filter = 1
+position = Vector2(985, 399)
+texture = ExtResource("22_flower")
+centered = false
+
+[node name="Deco7" type="Sprite2D" parent="." unique_id=1672517199]
+texture_filter = 1
+position = Vector2(1060, 380)
+texture = ExtResource("26_moss")
+centered = false
+
+[node name="Deco8" type="Sprite2D" parent="." unique_id=141217304]
+texture_filter = 1
+position = Vector2(1115, 373)
+texture = ExtResource("24_fern")
+centered = false
+
+[node name="Deco9" type="Sprite2D" parent="." unique_id=1692253548]
+texture_filter = 1
+position = Vector2(925, 281)
+texture = ExtResource("28_bush")
+centered = false
+
+[node name="Deco10" type="Sprite2D" parent="." unique_id=1724699068]
+texture_filter = 1
+position = Vector2(990, 283)
+texture = ExtResource("23_grass")
+centered = false
+
+[node name="Deco11" type="Sprite2D" parent="." unique_id=979427047]
+texture_filter = 1
+position = Vector2(930, 341)
+texture = ExtResource("25_mushroom")
+centered = false
+
+[node name="Deco12" type="Sprite2D" parent="." unique_id=495698794]
+texture_filter = 1
+position = Vector2(975, 339)
+texture = ExtResource("22_flower")
+centered = false
+
+[node name="Deco13" type="Sprite2D" parent="." unique_id=1431139092]
+texture_filter = 1
+position = Vector2(1300, 291)
+texture = ExtResource("23_grass")
+centered = false
+
+[node name="Deco14" type="Sprite2D" parent="." unique_id=1597026251]
+texture_filter = 1
+position = Vector2(1360, 287)
+texture = ExtResource("24_fern")
+centered = false
+
+[node name="Deco15" type="Sprite2D" parent="." unique_id=1235728411]
+texture_filter = 1
+position = Vector2(1410, 266)
+texture = ExtResource("26_moss")
+centered = false
+
+[node name="Deco16" type="Sprite2D" parent="." unique_id=1456963547]
+texture_filter = 1
+position = Vector2(1490, 261)
+texture = ExtResource("22_flower")
+centered = false
+
+[node name="Deco17" type="Sprite2D" parent="." unique_id=1202006656]
+texture_filter = 1
+position = Vector2(1090, 256)
+texture = ExtResource("23_grass")
+centered = false
+
+[node name="Deco18" type="Sprite2D" parent="." unique_id=1557078276]
+texture_filter = 1
+position = Vector2(1150, 254)
+texture = ExtResource("28_bush")
+centered = false
+
+[node name="Deco19" type="Sprite2D" parent="." unique_id=2003928358]
+texture_filter = 1
+position = Vector2(1230, 216)
+texture = ExtResource("24_fern")
+centered = false
+
+[node name="Deco20" type="Sprite2D" parent="." unique_id=774626821]
+texture_filter = 1
+position = Vector2(1290, 218)
+texture = ExtResource("22_flower")
+centered = false
+
+[node name="Deco21" type="Sprite2D" parent="." unique_id=1041700527]
+texture_filter = 1
+position = Vector2(250, 579)
+texture = ExtResource("28_bush")
+centered = false
+
+[node name="Deco22" type="Sprite2D" parent="." unique_id=343224020]
+texture_filter = 1
+position = Vector2(120, 581)
+texture = ExtResource("23_grass")
+centered = false
+
+[node name="Deco23" type="Sprite2D" parent="." unique_id=1932757670]
+texture_filter = 1
+position = Vector2(60, 579)
+texture = ExtResource("22_flower")
+centered = false
+
+[node name="Deco24" type="Sprite2D" parent="." unique_id=778161719]
+texture_filter = 1
+position = Vector2(1230, 523)
+texture = ExtResource("25_mushroom")
+centered = false
+
+[node name="Deco25" type="Sprite2D" parent="." unique_id=31496889]
+texture_filter = 1
+position = Vector2(1560, 494)
+texture = ExtResource("24_fern")
+centered = false
+
+[node name="Deco26" type="Sprite2D" parent="." unique_id=2115001337]
+texture_filter = 1
+position = Vector2(1600, 436)
+texture = ExtResource("26_moss")
+centered = false
+
+[node name="Deco27" type="Sprite2D" parent="." unique_id=1098701416]
+texture_filter = 1
+position = Vector2(1132, 384)
+texture = ExtResource("27_vine")
+centered = false
+
+[node name="Player" parent="." unique_id=735606524 instance=ExtResource("1_player")]
+position = Vector2(29, 579)
+
+[node name="Boar" parent="." unique_id=920828378 instance=ExtResource("17_boar")]
+position = Vector2(352, 583)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 352.0
+patrol_max = 694.0
+speed = 32.0
+
+[node name="Boar3" parent="." unique_id=590954068 instance=ExtResource("17_boar")]
+position = Vector2(161, 579)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 150.0
+patrol_max = 315.0
+speed = 32.0
+
+[node name="Bat" parent="." unique_id=1735012844 instance=ExtResource("18_bat")]
+position = Vector2(1240, 214)
+collision_layer = 51
+collision_mask = 51
+
+[node name="Bat2" parent="." unique_id=500987379 instance=ExtResource("18_bat")]
+position = Vector2(1646, 425)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 1600.0
+patrol_max = 1646.0
+
+[node name="Boar2" parent="." unique_id=939589268 instance=ExtResource("17_boar")]
+position = Vector2(1053, 490)
+patrol_min = 1054.0
+patrol_max = 1134.0
+speed = 32.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1747292714]
+
+[node name="StarCounter" type="Label" parent="CanvasLayer" unique_id=1659906454]
+offset_left = 24.0
+offset_top = 21.0
+offset_right = 330.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 36
+text = "Stars: 0/10"
+
+[node name="CompletionPanel" type="Control" parent="CanvasLayer" unique_id=10714715]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 129.0
+offset_top = 144.0
+offset_right = 831.0
+offset_bottom = 396.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="CanvasLayer/CompletionPanel" unique_id=1199400647]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 252.0
+color = Color(0.08, 0.12, 0.25, 0.96)
+
+[node name="Title" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=1408923776]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 36.0
+offset_right = 600.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 54
+text = "Level Complete!"
+
+[node name="StarsCollected" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=284453561]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 117.0
+offset_right = 570.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(0.78, 0.84, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Stars Collected: 0/10"
+
+[node name="RestartHint" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=882673198]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 183.0
+offset_right = 570.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
+theme_override_font_sizes/font_size = 24
+text = "Press R to restart"
+
+[connection signal="body_entered" from="Hazard" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Hazard2" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Hazard3" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Checkpoint" to="." method="_on_checkpoint_body_entered"]
+[connection signal="body_entered" from="ExitTrigger" to="." method="_on_exit_body_entered"]
+[connection signal="body_entered" from="Hazard4" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Hazard5" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Hazard6" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Boar" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Boar3" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Bat" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Bat2" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Boar2" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Spider/Body" to="." method="_on_hazard_body_entered"]

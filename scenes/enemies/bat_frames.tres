@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/sprites/bat/bat_flap_1.png" id="1_bat_1"]
+[ext_resource type="Texture2D" path="res://art/sprites/bat/bat_flap_2.png" id="2_bat_2"]
+[ext_resource type="Texture2D" path="res://art/sprites/bat/bat_flap_3.png" id="3_bat_3"]
+[ext_resource type="Texture2D" path="res://art/sprites/bat/bat_flap_4.png" id="4_bat_4"]
+
+[resource]
+animations = [{
+	"frames": [{
+		"duration": 0.12,
+		"texture": ExtResource("1_bat_1")
+	}, {
+		"duration": 0.12,
+		"texture": ExtResource("2_bat_2")
+	}, {
+		"duration": 0.12,
+		"texture": ExtResource("3_bat_3")
+	}, {
+		"duration": 0.12,
+		"texture": ExtResource("4_bat_4")
+	}],
+	"loop": 1,
+	"name": &"Flap",
+	"speed": 1.0
+}]

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/platforms/starfall_cave/processed/hd/platform_hd_small_09.png" id="1_tex"]
+
+[node name="StarfallPlatform" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.333333, 0.333333)
+texture = ExtResource("1_tex")
+texture_filter = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-76.167, -4, -74.833, -2.667, -25.5, -2.667, -25.167, -1.333, -24.167, -1.333, -23.833, -2.667, 73.833, -2.667, 74.167, -3.667, 76.167, -4, 76.833, 3, 76.833, 4, 76.167, 10.667, -76.167, 10.667)

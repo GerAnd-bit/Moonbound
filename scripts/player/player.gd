@@ -8,9 +8,13 @@ const JUMP_VELOCITY := -250.0
 const GRAVITY := 780.0
 const COYOTE_TIME := 0.10
 const JUMP_BUFFER_TIME := 0.12
+const SHOOT_COOLDOWN := 0.45
+const LANTERN_OFFSET := Vector2(5.0, 0.0)
+const PROJECTILE_SCENE := preload("res://scenes/projectiles/lantern_fire.tscn")
 
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
+var _shoot_cooldown := 0.0
 
 @onready var _visual: AnimatedSprite2D = $Visual
 var _current_animation: StringName = "Idle"
@@ -62,6 +66,19 @@ func _physics_process(delta: float) -> void:
 			_set_animation("Jump")
 		else:
 			_set_animation("Fall")
+
+	_shoot_cooldown = maxf(_shoot_cooldown - delta, 0.0)
+	if Input.is_action_just_pressed("shoot") and _shoot_cooldown <= 0.0:
+		_shoot()
+
+
+func _shoot() -> void:
+	_shoot_cooldown = SHOOT_COOLDOWN
+	var dir := 1 if _facing_right else -1
+	var projectile := PROJECTILE_SCENE.instantiate()
+	projectile.setup(dir)
+	get_parent().add_child(projectile)
+	projectile.global_position = global_position + Vector2(LANTERN_OFFSET.x * dir, LANTERN_OFFSET.y)
 
 
 func respawn_at(spawn_position: Vector2) -> void:

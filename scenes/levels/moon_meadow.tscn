@@ -558,23 +558,23 @@ position = Vector2(1665, 176)
 scale = Vector2(7.34375, 1)
 
 [node name="PlatformA" parent="." unique_id=800610044 instance=ExtResource("2_platform")]
-position = Vector2(155, 136)
+position = Vector2(154, 141)
 scale = Vector2(1.5, 1)
 
 [node name="PlatformB" parent="." unique_id=472202344 instance=ExtResource("13_varb")]
-position = Vector2(295, 108)
+position = Vector2(336, 139)
 scale = Vector2(1.5, 1)
 
 [node name="PlatformC" parent="." unique_id=2035760322 instance=ExtResource("2_platform")]
-position = Vector2(470, 132)
+position = Vector2(521, 122)
 scale = Vector2(2, 1)
 
 [node name="PlatformD" parent="." unique_id=287442001 instance=ExtResource("14_varc")]
-position = Vector2(605, 100)
+position = Vector2(640, 104)
 scale = Vector2(1.5, 1)
 
 [node name="PlatformE" parent="." unique_id=286231271 instance=ExtResource("2_platform")]
-position = Vector2(770, 132)
+position = Vector2(778, 132)
 scale = Vector2(2, 1)
 
 [node name="PlatformF" parent="." unique_id=2058696675 instance=ExtResource("13_varb")]
@@ -582,19 +582,31 @@ position = Vector2(900, 104)
 scale = Vector2(1.5, 1)
 
 [node name="PlatformG" parent="." unique_id=917604229 instance=ExtResource("14_varc")]
-position = Vector2(1060, 134)
+position = Vector2(1052, 80)
 scale = Vector2(2, 1)
 
 [node name="PlatformH" parent="." unique_id=1880193865 instance=ExtResource("13_varb")]
-position = Vector2(1210, 100)
+position = Vector2(1193, 131)
 scale = Vector2(1.5, 1)
 
 [node name="PlatformI" parent="." unique_id=1289682150 instance=ExtResource("2_platform")]
-position = Vector2(1340, 137)
+position = Vector2(1340, 104)
 scale = Vector2(2, 1)
 
+[node name="PlatformJ" parent="." unique_id=1289682151 instance=ExtResource("2_platform")]
+position = Vector2(1495, 129)
+scale = Vector2(1.5, 1)
+
+[node name="PlatformK" parent="." unique_id=1289682152 instance=ExtResource("13_varb")]
+position = Vector2(1613, 94)
+scale = Vector2(1.5, 1)
+
+[node name="PlatformL" parent="." unique_id=1289682153 instance=ExtResource("14_varc")]
+position = Vector2(1687, 135)
+scale = Vector2(1.5, 1)
+
 [node name="Hazard" type="Area2D" parent="." unique_id=552927930]
-position = Vector2(965, 159)
+position = Vector2(900, 164)
 
 [node name="Visual" type="Polygon2D" parent="Hazard" unique_id=1239505903]
 position = Vector2(-23, 5)
@@ -602,6 +614,42 @@ color = Color(0.86, 0.35, 0.46, 1)
 polygon = PackedVector2Array(-21, 5, -15, -5, -8, 5, -2, -5, 1, 0, 5, 5, 12, -5, 14, 1, 21, 5, 13, 5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard" unique_id=2141215675]
+position = Vector2(-24, 6)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Hazard2" type="Area2D" parent="." unique_id=552927931]
+position = Vector2(1120, 164)
+
+[node name="Visual" type="Polygon2D" parent="Hazard2" unique_id=1239505904]
+position = Vector2(-23, 5)
+color = Color(0.86, 0.35, 0.46, 1)
+polygon = PackedVector2Array(-21, 5, -15, -5, -8, 5, -2, -5, 1, 0, 5, 5, 12, -5, 14, 1, 21, 5, 13, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard2" unique_id=2141215676]
+position = Vector2(-24, 6)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Hazard3" type="Area2D" parent="." unique_id=552927932]
+position = Vector2(1300, 164)
+
+[node name="Visual" type="Polygon2D" parent="Hazard3" unique_id=1239505905]
+position = Vector2(-23, 5)
+color = Color(0.86, 0.35, 0.46, 1)
+polygon = PackedVector2Array(-21, 5, -15, -5, -8, 5, -2, -5, 1, 0, 5, 5, 12, -5, 14, 1, 21, 5, 13, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard3" unique_id=2141215677]
+position = Vector2(-24, 6)
+shape = SubResource("RectangleShape2D_hazard")
+
+[node name="Hazard4" type="Area2D" parent="." unique_id=552927933]
+position = Vector2(600, 164)
+
+[node name="Visual" type="Polygon2D" parent="Hazard4" unique_id=1239505906]
+position = Vector2(-23, 5)
+color = Color(0.86, 0.35, 0.46, 1)
+polygon = PackedVector2Array(-21, 5, -15, -5, -8, 5, -2, -5, 1, 0, 5, 5, 12, -5, 14, 1, 21, 5, 13, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard4" unique_id=2141215678]
 position = Vector2(-24, 6)
 shape = SubResource("RectangleShape2D_hazard")
 
@@ -650,13 +698,11 @@ z_index = -1
 position = Vector2(170, 164)
 
 [node name="Tuft" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000002]
-position = Vector2(0, 0)
-color = Color(0.172549, 0.462745, 0.274510, 1)
+color = Color(0.172549, 0.462745, 0.27451, 1)
 polygon = PackedVector2Array(-6, 0, -5, -3, -4, 0, -3, -5, -2, -1, -1, -6, 0, -2, 1, -4, 2, 0, 3, -5, 4, -1, 5, -3, 6, 0)
 
 [node name="TuftHi" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000003]
-position = Vector2(0, 0)
-color = Color(0.321569, 0.658824, 0.400000, 1)
+color = Color(0.321569, 0.658824, 0.4, 1)
 polygon = PackedVector2Array(-4, -1, -3, -3, -2, -1, -1, -4, 0, -1, 1, -3, 2, -1)
 
 [node name="FlowerA_Petals" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000004]
@@ -671,7 +717,7 @@ polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
 
 [node name="FlowerB_Petals" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000006]
 position = Vector2(1, 0)
-color = Color(0.839216, 0.815686, 0.925490, 1)
+color = Color(0.839216, 0.815686, 0.92549, 1)
 polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
 
 [node name="FlowerB_Center" type="Polygon2D" parent="M31FlowerPatchStart" unique_id=900000007]
@@ -694,18 +740,16 @@ z_index = -1
 position = Vector2(285, 164)
 
 [node name="RockLarge" type="Polygon2D" parent="M31RockGroupStart" unique_id=900000011]
-position = Vector2(0, 0)
-color = Color(0.235294, 0.274510, 0.376471, 1)
+color = Color(0.235294, 0.27451, 0.376471, 1)
 polygon = PackedVector2Array(-7, 0, -7, -3, -5, -6, -1, -8, 3, -6, 6, -3, 7, 0)
 
 [node name="RockLargeHi" type="Polygon2D" parent="M31RockGroupStart" unique_id=900000012]
-position = Vector2(0, 0)
 color = Color(0.337255, 0.392157, 0.509804, 1)
 polygon = PackedVector2Array(-5, -5, -2, -7, 1, -6, -1, -4)
 
 [node name="RockSmall" type="Polygon2D" parent="M31RockGroupStart" unique_id=900000013]
 position = Vector2(12, 0)
-color = Color(0.156863, 0.188235, 0.274510, 1)
+color = Color(0.156863, 0.188235, 0.27451, 1)
 polygon = PackedVector2Array(-4, 0, -4, -2, -2, -4, 1, -4, 3, -2, 4, 0)
 
 [node name="Plant" type="Polygon2D" parent="M31RockGroupStart" unique_id=900000014]
@@ -718,18 +762,16 @@ z_index = -1
 position = Vector2(590, 164)
 
 [node name="Bush" type="Polygon2D" parent="M31BushGroupA" unique_id=900000016]
-position = Vector2(0, 0)
 color = Color(0.094118, 0.258824, 0.180392, 1)
 polygon = PackedVector2Array(-10, 0, -9, -4, -7, -7, -4, -9, 0, -10, 4, -9, 7, -7, 9, -4, 10, 0)
 
 [node name="BushHi" type="Polygon2D" parent="M31BushGroupA" unique_id=900000017]
-position = Vector2(0, 0)
-color = Color(0.172549, 0.462745, 0.274510, 1)
+color = Color(0.172549, 0.462745, 0.27451, 1)
 polygon = PackedVector2Array(-7, -4, -5, -6, -2, -7, 1, -6, -1, -4)
 
 [node name="RockSmall" type="Polygon2D" parent="M31BushGroupA" unique_id=900000018]
 position = Vector2(-15, 0)
-color = Color(0.235294, 0.274510, 0.376471, 1)
+color = Color(0.235294, 0.27451, 0.376471, 1)
 polygon = PackedVector2Array(-4, 0, -4, -2, -2, -4, 1, -4, 3, -2, 4, 0)
 
 [node name="M31DenseGrassB" type="Node2D" parent="." unique_id=900000019]
@@ -737,13 +779,11 @@ z_index = -1
 position = Vector2(900, 164)
 
 [node name="TuftBig" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000020]
-position = Vector2(0, 0)
-color = Color(0.172549, 0.462745, 0.274510, 1)
+color = Color(0.172549, 0.462745, 0.27451, 1)
 polygon = PackedVector2Array(-9, 0, -7, -4, -6, -1, -4, -7, -3, -2, -1, -9, 0, -3, 2, -6, 3, -1, 5, -8, 6, -2, 8, -4, 9, 0)
 
 [node name="TuftBigHi" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000021]
-position = Vector2(0, 0)
-color = Color(0.321569, 0.658824, 0.400000, 1)
+color = Color(0.321569, 0.658824, 0.4, 1)
 polygon = PackedVector2Array(-6, -2, -4, -5, -3, -2, -1, -6, 0, -2, 2, -4, 3, -1, 5, -5)
 
 [node name="FlowerA_Petals" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000022]
@@ -758,7 +798,7 @@ polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
 
 [node name="FlowerB_Petals" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000024]
 position = Vector2(8, 0)
-color = Color(0.839216, 0.815686, 0.925490, 1)
+color = Color(0.839216, 0.815686, 0.92549, 1)
 polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
 
 [node name="FlowerB_Center" type="Polygon2D" parent="M31DenseGrassB" unique_id=900000025]
@@ -771,13 +811,12 @@ z_index = -1
 position = Vector2(1150, 164)
 
 [node name="Plant" type="Polygon2D" parent="M31PlantGroupC" unique_id=900000027]
-position = Vector2(0, 0)
 color = Color(0.133333, 0.329412, 0.227451, 1)
 polygon = PackedVector2Array(-4, 0, -3, -3, -2, -1, -1, -5, 0, -2, 1, -6, 2, -1, 3, -4, 4, 0)
 
 [node name="RockSmall" type="Polygon2D" parent="M31PlantGroupC" unique_id=900000028]
 position = Vector2(10, 0)
-color = Color(0.235294, 0.274510, 0.376471, 1)
+color = Color(0.235294, 0.27451, 0.376471, 1)
 polygon = PackedVector2Array(-4, 0, -4, -2, -2, -4, 1, -4, 3, -2, 4, 0)
 
 [node name="Tuft" type="Polygon2D" parent="M31PlantGroupC" unique_id=900000029]
@@ -801,7 +840,7 @@ polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
 
 [node name="FlowerB_Petals" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000033]
 position = Vector2(2, 0)
-color = Color(0.839216, 0.815686, 0.925490, 1)
+color = Color(0.839216, 0.815686, 0.92549, 1)
 polygon = PackedVector2Array(-1, -5, 1, -5, 1, -4, 2, -4, 2, -2, 1, -2, 1, -1, -1, -1, -1, -2, -2, -2, -2, -4, -1, -4)
 
 [node name="FlowerB_Center" type="Polygon2D" parent="M31FlowerPatchFinal" unique_id=900000034]
@@ -823,34 +862,6 @@ polygon = PackedVector2Array(0, -4, 1, -4, 1, -3, 0, -3)
 position = Vector2(-16, 0)
 color = Color(0.133333, 0.329412, 0.227451, 1)
 polygon = PackedVector2Array(-4, 0, -3, -3, -2, -1, -1, -5, 0, -2, 1, -6, 2, -1, 3, -4, 4, 0)
-
-[node name="M31PlatformTuftB" type="Node2D" parent="." unique_id=900000038]
-z_index = -1
-position = Vector2(788, 82)
-
-[node name="Tuft" type="Polygon2D" parent="M31PlatformTuftB" unique_id=900000039]
-position = Vector2(0, 0)
-color = Color(0.172549, 0.462745, 0.274510, 1)
-polygon = PackedVector2Array(-6, 0, -5, -3, -4, 0, -3, -5, -2, -1, -1, -6, 0, -2, 1, -4, 2, 0, 3, -5, 4, -1, 5, -3, 6, 0)
-
-[node name="TuftHi" type="Polygon2D" parent="M31PlatformTuftB" unique_id=900000040]
-position = Vector2(0, 0)
-color = Color(0.321569, 0.658824, 0.400000, 1)
-polygon = PackedVector2Array(-4, -1, -3, -3, -2, -1, -1, -4, 0, -1, 1, -3, 2, -1)
-
-[node name="M31PlatformTuftC" type="Node2D" parent="." unique_id=900000041]
-z_index = -1
-position = Vector2(1162, 52)
-
-[node name="Tuft" type="Polygon2D" parent="M31PlatformTuftC" unique_id=900000042]
-position = Vector2(0, 0)
-color = Color(0.172549, 0.462745, 0.274510, 1)
-polygon = PackedVector2Array(-6, 0, -5, -3, -4, 0, -3, -5, -2, -1, -1, -6, 0, -2, 1, -4, 2, 0, 3, -5, 4, -1, 5, -3, 6, 0)
-
-[node name="TuftHi" type="Polygon2D" parent="M31PlatformTuftC" unique_id=900000043]
-position = Vector2(0, 0)
-color = Color(0.321569, 0.658824, 0.400000, 1)
-polygon = PackedVector2Array(-4, -1, -3, -3, -2, -1, -1, -4, 0, -1, 1, -3, 2, -1)
 
 [node name="ExitMarker" type="Node2D" parent="." unique_id=1892421023]
 position = Vector2(1810, 164)
@@ -875,34 +886,34 @@ position = Vector2(1810, 140)
 shape = SubResource("RectangleShape2D_exit")
 
 [node name="Star8" parent="." unique_id=1060840847 instance=ExtResource("4_star")]
-position = Vector2(112, 144)
+position = Vector2(150, 148)
 
 [node name="Star9" parent="." unique_id=1845484746 instance=ExtResource("4_star")]
-position = Vector2(155, 110)
+position = Vector2(155, 122)
 
 [node name="Star10" parent="." unique_id=1490699453 instance=ExtResource("4_star")]
-position = Vector2(295, 82)
+position = Vector2(373, 155)
 
 [node name="Star11" parent="." unique_id=1306726408 instance=ExtResource("4_star")]
-position = Vector2(470, 106)
+position = Vector2(520, 70)
 
 [node name="Star12" parent="." unique_id=1444455487 instance=ExtResource("4_star")]
-position = Vector2(605, 74)
+position = Vector2(769, 82)
 
 [node name="Star13" parent="." unique_id=860125688 instance=ExtResource("4_star")]
-position = Vector2(760, 106)
+position = Vector2(901, 70)
 
 [node name="Star14" parent="." unique_id=535514565 instance=ExtResource("4_star")]
-position = Vector2(900, 78)
+position = Vector2(1050, 39)
 
 [node name="Star15" parent="." unique_id=1382469300 instance=ExtResource("4_star")]
-position = Vector2(1060, 108)
+position = Vector2(1210, 70)
 
 [node name="Star16" parent="." unique_id=1061830618 instance=ExtResource("4_star")]
-position = Vector2(1210, 74)
+position = Vector2(1495, 84)
 
 [node name="Star17" parent="." unique_id=395593248 instance=ExtResource("4_star")]
-position = Vector2(1340, 106)
+position = Vector2(1609, 59)
 
 [node name="Player" parent="." unique_id=1720867606 instance=ExtResource("1_player")]
 position = Vector2(64, 156)
@@ -968,4 +979,7 @@ theme_override_font_sizes/font_size = 24
 text = "Press R to restart"
 
 [connection signal="body_entered" from="Hazard" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Hazard2" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Hazard3" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Hazard4" to="." method="_on_hazard_body_entered"]
 [connection signal="body_entered" from="ExitTrigger" to="." method="_on_exit_body_entered"]

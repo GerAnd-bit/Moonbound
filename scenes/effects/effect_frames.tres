@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/sprites/effects/enemy_death_1.png" id="1_fx_1"]
+[ext_resource type="Texture2D" path="res://art/sprites/effects/enemy_death_2.png" id="2_fx_2"]
+[ext_resource type="Texture2D" path="res://art/sprites/effects/enemy_death_3.png" id="3_fx_3"]
+[ext_resource type="Texture2D" path="res://art/sprites/effects/enemy_death_4.png" id="4_fx_4"]
+[ext_resource type="Texture2D" path="res://art/sprites/effects/enemy_death_5.png" id="5_fx_5"]
+
+[resource]
+animations = [{
+	"frames": [{
+		"duration": 0.06,
+		"texture": ExtResource("1_fx_1")
+	}, {
+		"duration": 0.06,
+		"texture": ExtResource("2_fx_2")
+	}, {
+		"duration": 0.06,
+		"texture": ExtResource("3_fx_3")
+	}, {
+		"duration": 0.06,
+		"texture": ExtResource("4_fx_4")
+	}, {
+		"duration": 0.06,
+		"texture": ExtResource("5_fx_5")
+	}],
+	"loop": 0,
+	"name": &"Burst",
+	"speed": 1.0
+}]

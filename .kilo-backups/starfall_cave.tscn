@@ -1,0 +1,446 @@
+[gd_scene format=3 uid="uid://4kagp6npbhy3"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://boxw3cuu0deti" path="res://scripts/systems/starfall_cave.gd" id="2_level"]
+[ext_resource type="Texture2D" uid="uid://dsw1i8jh5jqqo" path="res://art/backgrounds/L4_Near_Rocks_processed_960x540.png" id="7_near"]
+[ext_resource type="Texture2D" uid="uid://c0uqa2d0qgk4e" path="res://art/backgrounds/L5_Foreground_Frame_processed_960x540.png" id="8_foreground"]
+[ext_resource type="PackedScene" path="res://scenes/world/cave_platform.tscn" id="9_platA"]
+[ext_resource type="PackedScene" path="res://scenes/world/cave_platform_b.tscn" id="10_platB"]
+[ext_resource type="PackedScene" path="res://scenes/world/cave_platform_c.tscn" id="11_platC"]
+[ext_resource type="PackedScene" path="res://scenes/world/cave_ground.tscn" id="12_ground"]
+[ext_resource type="PackedScene" path="res://scenes/world/cave_ground_final.tscn" id="13_groundFinal"]
+[ext_resource type="Texture2D" uid="uid://dqc5r5hw25yos" path="res://art/platforms/starfall_cave/processed/platform_small_06.png" id="33"]
+[ext_resource type="Texture2D" uid="uid://ch7fianequ2am" path="res://art/backgrounds/bg_cave_far_walls.png" id="41"]
+[ext_resource type="PackedScene" path="res://scenes/world/star.tscn" id="42_star"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/bat.tscn" id="43_bat"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/spider.tscn" id="44_spider"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boar.tscn" id="45_boar"]
+[ext_resource type="PackedScene" path="res://scenes/world/spike.tscn" id="46_spike"]
+[ext_resource type="Texture2D" uid="uid://7ep50n1mjfj2" path="res://art/platforms/starfall_cave/processed/platform_small_09.png" id="47"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(36, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_checkpoint"]
+size = Vector2(24, 40)
+
+[node name="StarfallCave" type="Node2D" unique_id=1625022655]
+script = ExtResource("2_level")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=2119382916]
+layer = -1
+
+[node name="CaveBaseLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1423156851]
+motion_scale = Vector2(0, 0)
+
+[node name="CaveBase" type="Polygon2D" parent="ParallaxBackground/CaveBaseLayer" unique_id=275569161]
+color = Color(0.015, 0.025, 0.06, 1)
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 540, 0, 540)
+
+[node name="DistantLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1482464102]
+motion_scale = Vector2(0.04, 0.02)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Distant" type="TextureRect" parent="ParallaxBackground/DistantLayer" unique_id=1047762032]
+texture_filter = 1
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("41")
+expand_mode = 1
+
+[node name="NearLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=186529844]
+motion_scale = Vector2(0.7, 0.16)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Near" type="TextureRect" parent="ParallaxBackground/NearLayer" unique_id=259216158]
+texture_filter = 1
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("7_near")
+expand_mode = 1
+
+[node name="ForegroundLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1397626116]
+motion_scale = Vector2(0.95, 0.2)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Foreground" type="TextureRect" parent="ParallaxBackground/ForegroundLayer" unique_id=254706203]
+texture_filter = 1
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("8_foreground")
+expand_mode = 1
+
+[node name="Zone1_Descent" type="Node2D" parent="." unique_id=272750195]
+
+[node name="Z1_StartGround" parent="Zone1_Descent" unique_id=1211871316 instance=ExtResource("12_ground")]
+position = Vector2(160, 110)
+scale = Vector2(5, 1)
+
+[node name="Z1_P1" parent="Zone1_Descent" unique_id=1382576895 instance=ExtResource("9_platA")]
+position = Vector2(300, 150)
+scale = Vector2(1.5, 1)
+
+[node name="Z1_P2" parent="Zone1_Descent" unique_id=430620846 instance=ExtResource("10_platB")]
+position = Vector2(430, 190)
+scale = Vector2(1.5, 1)
+
+[node name="Z1_P3" parent="Zone1_Descent" unique_id=42302972 instance=ExtResource("11_platC")]
+position = Vector2(330, 230)
+scale = Vector2(1.5, 1)
+
+[node name="Z1_P4" parent="Zone1_Descent" unique_id=1379967702 instance=ExtResource("9_platA")]
+position = Vector2(200, 270)
+scale = Vector2(2, 1)
+
+[node name="Z1_P5" parent="Zone1_Descent" unique_id=1743986231 instance=ExtResource("12_ground")]
+position = Vector2(350, 320)
+scale = Vector2(6, 1)
+
+[node name="Zone2_GreatChamber" type="Node2D" parent="." unique_id=1647140914]
+
+[node name="Z2_Floor" parent="Zone2_GreatChamber" unique_id=368902058 instance=ExtResource("12_ground")]
+position = Vector2(700, 340)
+scale = Vector2(6, 1)
+
+[node name="Z2_RestLedge" parent="Zone2_GreatChamber" unique_id=1891433774 instance=ExtResource("11_platC")]
+position = Vector2(600, 310)
+scale = Vector2(2, 1)
+
+[node name="Z2_P7" parent="Zone2_GreatChamber" unique_id=596545275 instance=ExtResource("9_platA")]
+position = Vector2(820, 320)
+scale = Vector2(1.5, 1)
+
+[node name="Z2_P8" parent="Zone2_GreatChamber" unique_id=1081244189 instance=ExtResource("10_platB")]
+position = Vector2(980, 350)
+scale = Vector2(2, 1)
+
+[node name="Zone3_DeepChasm" type="Node2D" parent="." unique_id=2023489523]
+
+[node name="Z3_EntryGround" parent="Zone3_DeepChasm" unique_id=1500333703 instance=ExtResource("12_ground")]
+position = Vector2(1080, 380)
+scale = Vector2(4, 1)
+
+[node name="Z3_P9" parent="Zone3_DeepChasm" unique_id=1841189914 instance=ExtResource("9_platA")]
+position = Vector2(1200, 410)
+scale = Vector2(1.5, 1)
+
+[node name="Z3_P10" parent="Zone3_DeepChasm" unique_id=964570603 instance=ExtResource("11_platC")]
+position = Vector2(1330, 440)
+
+[node name="Z3_P11" parent="Zone3_DeepChasm" unique_id=1534963506 instance=ExtResource("10_platB")]
+position = Vector2(1440, 470)
+scale = Vector2(1.5, 1)
+
+[node name="Z3_P12" parent="Zone3_DeepChasm" unique_id=558987901 instance=ExtResource("9_platA")]
+position = Vector2(1340, 510)
+
+[node name="Z3_P13" parent="Zone3_DeepChasm" unique_id=415941647 instance=ExtResource("11_platC")]
+position = Vector2(1220, 545)
+scale = Vector2(1.5, 1)
+
+[node name="Z3_P13b" parent="Zone3_DeepChasm" unique_id=1613519396 instance=ExtResource("9_platA")]
+position = Vector2(1360, 545)
+scale = Vector2(1.5, 1)
+
+[node name="Z3_P13c" parent="Zone3_DeepChasm" unique_id=1298537376 instance=ExtResource("11_platC")]
+position = Vector2(1480, 530)
+scale = Vector2(1.5, 1)
+
+[node name="Zone4_AscentShaft" type="Node2D" parent="." unique_id=2025759356]
+
+[node name="Z4_P14" parent="Zone4_AscentShaft" unique_id=1816187464 instance=ExtResource("10_platB")]
+position = Vector2(1600, 500)
+scale = Vector2(1.5, 1)
+
+[node name="Z4_P15" parent="Zone4_AscentShaft" unique_id=371189202 instance=ExtResource("9_platA")]
+position = Vector2(1500, 468)
+scale = Vector2(1.5, 1)
+
+[node name="Z4_P16" parent="Zone4_AscentShaft" unique_id=1626001267 instance=ExtResource("11_platC")]
+position = Vector2(1620, 436)
+scale = Vector2(1.5, 1)
+
+[node name="Z4_P17" parent="Zone4_AscentShaft" unique_id=1701412335 instance=ExtResource("10_platB")]
+position = Vector2(1520, 404)
+scale = Vector2(1.5, 1)
+
+[node name="Z4_P18" parent="Zone4_AscentShaft" unique_id=1333425643 instance=ExtResource("9_platA")]
+position = Vector2(1640, 372)
+scale = Vector2(1.5, 1)
+
+[node name="Z4_P19" parent="Zone4_AscentShaft" unique_id=1464782537 instance=ExtResource("11_platC")]
+position = Vector2(1540, 340)
+scale = Vector2(1.5, 1)
+
+[node name="Z4_P20" parent="Zone4_AscentShaft" unique_id=1210950248 instance=ExtResource("10_platB")]
+position = Vector2(1660, 308)
+scale = Vector2(1.5, 1)
+
+[node name="Z4_P21" parent="Zone4_AscentShaft" unique_id=722325457 instance=ExtResource("9_platA")]
+position = Vector2(1560, 276)
+scale = Vector2(1.5, 1)
+
+[node name="Z4_P22" parent="Zone4_AscentShaft" unique_id=1855941148 instance=ExtResource("11_platC")]
+position = Vector2(1680, 244)
+scale = Vector2(1.5, 1)
+
+[node name="Zone5_MoonlitExit" type="Node2D" parent="." unique_id=905255281]
+
+[node name="Z5_ExitGround" parent="Zone5_MoonlitExit" unique_id=1427650902 instance=ExtResource("13_groundFinal")]
+position = Vector2(1870, 240)
+scale = Vector2(3.5, 1)
+
+[node name="ExitMarker" type="Node2D" parent="." unique_id=1157098538]
+position = Vector2(1900, 234)
+
+[node name="Post" type="Polygon2D" parent="ExitMarker" unique_id=1426205605]
+color = Color(0.6, 0.47, 0.3, 1)
+polygon = PackedVector2Array(-3, 0, 3, 0, 3, -44, -3, -44)
+
+[node name="Flag" type="Polygon2D" parent="ExitMarker" unique_id=1111172051]
+color = Color(0.69, 0.58, 0.98, 1)
+polygon = PackedVector2Array(3, -43, 34, -36, 3, -26)
+
+[node name="Glow" type="Polygon2D" parent="ExitMarker" unique_id=14768316]
+position = Vector2(18, 0)
+color = Color(1, 0.88, 0.4, 1)
+polygon = PackedVector2Array(0, -31, 5, -26, 0, -21, -5, -26)
+
+[node name="ExitTrigger" type="Area2D" parent="." unique_id=1539453038]
+position = Vector2(1900, 210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitTrigger" unique_id=1086357595]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Player" parent="." unique_id=1736260451 instance=ExtResource("1_player")]
+position = Vector2(64, 96)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=643958944]
+
+[node name="StarCounter" type="Label" parent="CanvasLayer" unique_id=75764142]
+offset_left = 24.0
+offset_top = 21.0
+offset_right = 330.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 36
+text = "Stars: 0/10"
+
+[node name="CompletionPanel" type="Control" parent="CanvasLayer" unique_id=1834233864]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 129.0
+offset_top = 144.0
+offset_right = 831.0
+offset_bottom = 396.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="CanvasLayer/CompletionPanel" unique_id=2078557464]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 252.0
+color = Color(0.08, 0.12, 0.25, 0.96)
+
+[node name="Title" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=1389152405]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 36.0
+offset_right = 600.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 54
+text = "Level Complete!"
+
+[node name="StarsCollected" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=2135270826]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 117.0
+offset_right = 570.0
+offset_bottom = 165.0
+theme_override_colors/font_color = Color(0.78, 0.84, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Stars Collected: 0/10"
+
+[node name="RestartHint" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=1852553188]
+layout_mode = 0
+offset_left = 150.0
+offset_top = 183.0
+offset_right = 570.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
+theme_override_font_sizes/font_size = 24
+text = "Press R to restart"
+
+[node name="DecorCrystals" type="Node2D" parent="." unique_id=502178367]
+
+[node name="Crystal_A" type="Sprite2D" parent="DecorCrystals" unique_id=181783636]
+texture_filter = 1
+position = Vector2(120, 55)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("33")
+
+[node name="Crystal_B" type="Sprite2D" parent="DecorCrystals" unique_id=1514962590]
+texture_filter = 1
+position = Vector2(1700, 55)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("33")
+
+[node name="Crystal_C" type="Sprite2D" parent="DecorCrystals" unique_id=298775726]
+texture_filter = 1
+position = Vector2(90, 500)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("33")
+
+[node name="Crystal_D" type="Sprite2D" parent="DecorCrystals" unique_id=670722571]
+texture_filter = 1
+position = Vector2(1780, 500)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("33")
+
+[node name="Star1" parent="." unique_id=976905679 instance=ExtResource("42_star")]
+position = Vector2(300, 118)
+
+[node name="Star2" parent="." unique_id=222576417 instance=ExtResource("42_star")]
+position = Vector2(350, 288)
+
+[node name="Star3" parent="." unique_id=366126141 instance=ExtResource("42_star")]
+position = Vector2(700, 308)
+
+[node name="Star4" parent="." unique_id=1902076392 instance=ExtResource("42_star")]
+position = Vector2(1080, 348)
+
+[node name="Star5" parent="." unique_id=542667995 instance=ExtResource("42_star")]
+position = Vector2(1620, 404)
+
+[node name="Star6" parent="." unique_id=321948816 instance=ExtResource("42_star")]
+position = Vector2(1870, 208)
+
+[node name="Star7" parent="." unique_id=1447153768 instance=ExtResource("42_star")]
+position = Vector2(200, 232)
+
+[node name="Star8" parent="." unique_id=756401727 instance=ExtResource("42_star")]
+position = Vector2(980, 314)
+
+[node name="Star9" parent="." unique_id=960807447 instance=ExtResource("42_star")]
+position = Vector2(1220, 515)
+
+[node name="Star10" parent="." unique_id=1004454863 instance=ExtResource("42_star")]
+position = Vector2(1680, 204)
+
+[node name="Bat1" parent="." unique_id=1441064859 instance=ExtResource("43_bat")]
+position = Vector2(700, 250)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 560.0
+patrol_max = 840.0
+
+[node name="Bat2" parent="." unique_id=632651826 instance=ExtResource("43_bat")]
+position = Vector2(1400, 380)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 1300.0
+patrol_max = 1520.0
+
+[node name="Spider1" parent="." unique_id=235363398 instance=ExtResource("44_spider")]
+position = Vector2(1480, 446)
+
+[node name="Spider2" parent="." unique_id=226560281 instance=ExtResource("44_spider")]
+position = Vector2(1640, 288)
+
+[node name="Boar1" parent="." unique_id=1883902764 instance=ExtResource("45_boar")]
+position = Vector2(600, 331)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 620.0
+patrol_max = 880.0
+
+[node name="Boar2" parent="." unique_id=244668572 instance=ExtResource("45_boar")]
+position = Vector2(1000, 371)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 960.0
+patrol_max = 1200.0
+
+[node name="SpikeA" parent="." unique_id=1297259285 instance=ExtResource("46_spike")]
+position = Vector2(470, 308)
+
+[node name="SpikeB" parent="." unique_id=299725193 instance=ExtResource("46_spike")]
+position = Vector2(1360, 498)
+
+[node name="SpikeC" parent="." unique_id=2102965258 instance=ExtResource("46_spike")]
+position = Vector2(1620, 488)
+
+[node name="CP1" type="Area2D" parent="." unique_id=461092238]
+position = Vector2(250, 314)
+
+[node name="Base" type="Polygon2D" parent="CP1" unique_id=135254938]
+color = Color(0.24, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-12, 8, -8, 2, 8, 2, 12, 8)
+
+[node name="Marker" type="Polygon2D" parent="CP1" unique_id=1930455168]
+color = Color(0.35, 0.33, 0.3, 1)
+polygon = PackedVector2Array(-3, 2, -3, -22, 0, -26, 3, -22, 3, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CP1" unique_id=944832016]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="CP2" type="Area2D" parent="." unique_id=1581375838]
+position = Vector2(600, 304)
+
+[node name="Base" type="Polygon2D" parent="CP2" unique_id=1169997036]
+color = Color(0.24, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-12, 8, -8, 2, 8, 2, 12, 8)
+
+[node name="Marker" type="Polygon2D" parent="CP2" unique_id=1222377929]
+color = Color(0.35, 0.33, 0.3, 1)
+polygon = PackedVector2Array(-3, 2, -3, -22, 0, -26, 3, -22, 3, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CP2" unique_id=157878955]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="CP3" type="Area2D" parent="." unique_id=1258025579]
+position = Vector2(1700, 238)
+
+[node name="Base" type="Polygon2D" parent="CP3" unique_id=541697475]
+color = Color(0.24, 0.22, 0.19, 1)
+polygon = PackedVector2Array(-12, 8, -8, 2, 8, 2, 12, 8)
+
+[node name="Marker" type="Polygon2D" parent="CP3" unique_id=1078430470]
+color = Color(0.35, 0.33, 0.3, 1)
+polygon = PackedVector2Array(-3, 2, -3, -22, 0, -26, 3, -22, 3, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CP3" unique_id=1051854439]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_checkpoint")
+
+[node name="CrystalCluster_A" type="Sprite2D" parent="." unique_id=10135443]
+z_index = -1
+texture_filter = 1
+position = Vector2(540, 430)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("33")
+
+[node name="CrystalCluster_B" type="Sprite2D" parent="." unique_id=1970035493]
+z_index = -1
+texture_filter = 1
+position = Vector2(1010, 430)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("33")
+
+[node name="SmallMineral_A" type="Sprite2D" parent="." unique_id=291336564]
+z_index = -1
+texture_filter = 1
+position = Vector2(760, 470)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("47")
+
+[connection signal="body_entered" from="ExitTrigger" to="." method="_on_exit_body_entered"]
+[connection signal="body_entered" from="CP1" to="." method="_on_checkpoint_body_entered" binds= [Vector2(250, 314)]]
+[connection signal="body_entered" from="CP2" to="." method="_on_checkpoint_body_entered" binds= [Vector2(600, 304)]]
+[connection signal="body_entered" from="CP3" to="." method="_on_checkpoint_body_entered" binds= [Vector2(1700, 238)]]

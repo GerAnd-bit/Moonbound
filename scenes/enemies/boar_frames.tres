@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/sprites/boar/boar_walk_1.png" id="1_boar_1"]
+[ext_resource type="Texture2D" path="res://art/sprites/boar/boar_walk_2.png" id="2_boar_2"]
+[ext_resource type="Texture2D" path="res://art/sprites/boar/boar_walk_3.png" id="3_boar_3"]
+[ext_resource type="Texture2D" path="res://art/sprites/boar/boar_walk_4.png" id="4_boar_4"]
+
+[resource]
+animations = [{
+	"frames": [{
+		"duration": 0.12,
+		"texture": ExtResource("1_boar_1")
+	}, {
+		"duration": 0.12,
+		"texture": ExtResource("2_boar_2")
+	}, {
+		"duration": 0.12,
+		"texture": ExtResource("3_boar_3")
+	}, {
+		"duration": 0.12,
+		"texture": ExtResource("4_boar_4")
+	}],
+	"loop": 1,
+	"name": &"Walk",
+	"speed": 1.0
+}]

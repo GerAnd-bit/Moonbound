@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cl1pep7hxxody"]
+
+[ext_resource type="Texture2D" uid="uid://b4ic4crxwyb0c" path="res://art/platforms/starfall_cave/processed/platform_long_04.png" id="1_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_col"]
+size = Vector2(196.116, 8)
+
+[node name="StarfallPlatform" type="StaticBody2D" unique_id=1584707046]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=412724100]
+texture_filter = 1
+scale = Vector2(0.554, 0.554)
+texture = ExtResource("1_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=317139684]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_col")
+one_way_collision = true

@@ -1,0 +1,61 @@
+[
+  {
+    "file": "L1_Distant_Caverns.png",
+    "original_source": "a_wide_cinematic_pixel_art_distant_background_of.png",
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_extrema": null
+  },
+  {
+    "file": "L2_Back_Walls_Arches.png",
+    "original_source": "a_detailed_pixel_art_background_layer_a_wide_960.png",
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha_extrema": null
+  },
+  {
+    "file": "L3_Mid_Caverns_Waterfall_Pool.png",
+    "original_source": "a_detailed_pixel_art_background_a_blue_glowing_ca.png",
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      21,
+      249
+    ]
+  },
+  {
+    "file": "L4_Near_Rocks.png",
+    "original_source": "a_pixel_art_transparent_png_foreground_midground_l.png",
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "file": "L5_Foreground_Frame.png",
+    "original_source": "a_transparent_png_foreground_overlay_for_a_16_9_ga.png",
+    "source_dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  }
+]

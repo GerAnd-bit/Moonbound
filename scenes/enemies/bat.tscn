@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/bat.gd" id="1_bat"]
+[ext_resource type="SpriteFrames" path="res://scenes/enemies/bat_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bat"]
+size = Vector2(12, 14)
+
+[node name="Bat" type="Area2D"]
+monitoring = true
+script = ExtResource("1_bat")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+texture_filter = 1
+animation = &"Flap"
+autoplay = true
+scale = Vector2(0.5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_bat")
