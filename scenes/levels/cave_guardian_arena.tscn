@@ -1,0 +1,373 @@
+[gd_scene format=3 uid="uid://cocmevg1sxatq"]
+
+[ext_resource type="PackedScene" uid="uid://dt0tu8qv7nj4r" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cave_guardian.tscn" id="2_guardian"]
+[ext_resource type="Texture2D" uid="uid://ch7fianequ2am" path="res://art/backgrounds/bg_cave_far_walls.png" id="4_bg_far"]
+[ext_resource type="Texture2D" uid="uid://cavemid00004" path="res://art/backgrounds/bg_cave_mid.png" id="5_bg_mid"]
+[ext_resource type="Texture2D" uid="uid://cavenear0005" path="res://art/backgrounds/bg_cave_near.png" id="6_bg_near"]
+[ext_resource type="Texture2D" uid="uid://d2oroeo0uw3f1" path="res://art/platforms/starfall_cave/processed/platform_tileset_cleaned.png" id="7_floor_tex"]
+[ext_resource type="Script" uid="uid://b62jwj0gdli5w" path="res://scripts/levels/cave_guardian_arena.gd" id="8_arena"]
+
+[sub_resource type="RectangleShape2D" id="floor_collision"]
+size = Vector2(960, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_collision"]
+size = Vector2(40, 540)
+
+[node name="CaveGuardianArena" type="Node2D" unique_id=510143427]
+script = ExtResource("8_arena")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1314246885]
+layer = -1
+
+[node name="CaveBaseLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=912304186]
+motion_scale = Vector2(0, 0)
+
+[node name="CaveBase" type="Polygon2D" parent="ParallaxBackground/CaveBaseLayer" unique_id=1707556016]
+color = Color(0.02, 0.03, 0.05, 1)
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 540, 0, 540)
+
+[node name="DistantLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=143163933]
+motion_scale = Vector2(0.04, 0.02)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Distant" type="TextureRect" parent="ParallaxBackground/DistantLayer" unique_id=2054037153]
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("4_bg_far")
+expand_mode = 1
+
+[node name="MidLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=334628651]
+motion_scale = Vector2(0.15, 0.08)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Mid" type="TextureRect" parent="ParallaxBackground/MidLayer" unique_id=285588845]
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("5_bg_mid")
+expand_mode = 1
+
+[node name="NearLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1565977398]
+motion_scale = Vector2(0.35, 0.16)
+motion_mirroring = Vector2(960, 0)
+
+[node name="Near" type="TextureRect" parent="ParallaxBackground/NearLayer" unique_id=1321413998]
+offset_right = 960.0
+offset_bottom = 540.0
+texture = ExtResource("6_bg_near")
+expand_mode = 1
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=2129146994]
+position = Vector2(480, 520)
+
+[node name="FloorCollision" type="CollisionShape2D" parent="Floor" unique_id=1003284727]
+shape = SubResource("floor_collision")
+
+[node name="FloorSprite" type="Sprite2D" parent="Floor" unique_id=1009499241]
+texture_filter = 1
+position = Vector2(-480, -20)
+texture = ExtResource("7_floor_tex")
+
+[node name="LeftBoundary" type="StaticBody2D" parent="." unique_id=1229453396]
+position = Vector2(-20, 270)
+
+[node name="LeftCollision" type="CollisionShape2D" parent="LeftBoundary" unique_id=917030401]
+shape = SubResource("wall_collision")
+
+[node name="RightBoundary" type="StaticBody2D" parent="." unique_id=1342471492]
+position = Vector2(980, 270)
+
+[node name="RightCollision" type="CollisionShape2D" parent="RightBoundary" unique_id=802164059]
+shape = SubResource("wall_collision")
+
+[node name="StalactiteLeft1" type="Sprite2D" parent="." unique_id=1127158866]
+texture_filter = 1
+position = Vector2(40, 0)
+rotation = 0.15
+scale = Vector2(0.4, 0.8)
+texture = ExtResource("7_floor_tex")
+
+[node name="StalactiteLeft2" type="Sprite2D" parent="." unique_id=2026516397]
+texture_filter = 1
+position = Vector2(90, 0)
+rotation = -0.1
+scale = Vector2(0.35, 0.7)
+texture = ExtResource("7_floor_tex")
+
+[node name="StalactiteRight1" type="Sprite2D" parent="." unique_id=51046062]
+texture_filter = 1
+position = Vector2(870, 0)
+rotation = -0.15
+scale = Vector2(0.4, 0.8)
+texture = ExtResource("7_floor_tex")
+
+[node name="StalactiteRight2" type="Sprite2D" parent="." unique_id=550895521]
+texture_filter = 1
+position = Vector2(810, 0)
+rotation = 0.1
+scale = Vector2(0.35, 0.7)
+texture = ExtResource("7_floor_tex")
+
+[node name="StalagmiteLeft" type="Sprite2D" parent="." unique_id=2049154350]
+texture_filter = 1
+position = Vector2(60, 490)
+rotation = -0.1
+scale = Vector2(0.35, 0.5)
+texture = ExtResource("7_floor_tex")
+
+[node name="StalagmiteRight" type="Sprite2D" parent="." unique_id=794914084]
+texture_filter = 1
+position = Vector2(900, 490)
+rotation = 0.1
+scale = Vector2(0.35, 0.5)
+texture = ExtResource("7_floor_tex")
+
+[node name="BushLeft" type="Sprite2D" parent="." unique_id=1137640818]
+texture_filter = 1
+position = Vector2(130, 475)
+scale = Vector2(0.5, 0.4)
+texture = ExtResource("7_floor_tex")
+
+[node name="BushRight" type="Sprite2D" parent="." unique_id=1002117562]
+texture_filter = 1
+position = Vector2(830, 475)
+scale = Vector2(0.5, 0.4)
+texture = ExtResource("7_floor_tex")
+
+[node name="Player" parent="." unique_id=828380432 instance=ExtResource("1_player")]
+position = Vector2(277, 490)
+
+[node name="Visual" parent="Player"]
+position = Vector2(0, 10.5)
+scale = Vector2(0.5, 0.5)
+
+[node name="Guardian" parent="." unique_id=232878431 instance=ExtResource("2_guardian")]
+position = Vector2(580, 484)
+movement_min_x = 272.0
+movement_max_x = 648.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=139189456]
+
+[node name="PlayerHUD" type="Control" parent="CanvasLayer" unique_id=1049904804]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 220.0
+offset_bottom = 80.0
+mouse_filter = 2
+
+[node name="PlayerLabel" type="Label" parent="CanvasLayer/PlayerHUD" unique_id=96857311]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 200.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 18
+text = "PLAYER"
+
+[node name="PlayerHearts" type="Control" parent="CanvasLayer/PlayerHUD" unique_id=1336298815]
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 24.0
+offset_right = 200.0
+offset_bottom = 84.0
+mouse_filter = 2
+
+[node name="BossHUD" type="Control" parent="CanvasLayer" unique_id=1335612316]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 330.0
+offset_top = 12.0
+offset_right = 630.0
+offset_bottom = 70.0
+mouse_filter = 2
+
+[node name="BossLabel" type="Label" parent="CanvasLayer/BossHUD" unique_id=1780763794]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 300.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 18
+text = "CAVE GUARDIAN"
+
+[node name="BossHPBar" type="Control" parent="CanvasLayer/BossHUD" unique_id=466547440]
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 296.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="BossHPBarBg" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=441637696]
+layout_mode = 0
+offset_right = 292.0
+offset_bottom = 16.0
+color = Color(0.2, 0.2, 0.25, 1)
+
+[node name="BossHPBarSeg0" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=835477117]
+layout_mode = 0
+offset_right = 26.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg1" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=78823217]
+layout_mode = 0
+offset_left = 28.0
+offset_right = 54.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg2" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=1761496695]
+layout_mode = 0
+offset_left = 56.0
+offset_right = 82.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg3" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=655788206]
+layout_mode = 0
+offset_left = 84.0
+offset_right = 110.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg4" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=1399246754]
+layout_mode = 0
+offset_left = 112.0
+offset_right = 138.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg5" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=173223466]
+layout_mode = 0
+offset_left = 140.0
+offset_right = 166.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg6" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=251559881]
+layout_mode = 0
+offset_left = 168.0
+offset_right = 194.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg7" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=271703972]
+layout_mode = 0
+offset_left = 196.0
+offset_right = 222.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg8" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=209488011]
+layout_mode = 0
+offset_left = 224.0
+offset_right = 250.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPBarSeg9" type="ColorRect" parent="CanvasLayer/BossHUD/BossHPBar" unique_id=621511650]
+layout_mode = 0
+offset_left = 252.0
+offset_right = 278.0
+offset_bottom = 16.0
+color = Color(0.2, 0.8, 1, 1)
+
+[node name="BossHPText" type="Label" parent="CanvasLayer/BossHUD" unique_id=365577697]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 22.0
+offset_right = 300.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 16
+text = "10 / 10"
+horizontal_alignment = 2
+
+[node name="VictoryPanel" type="Control" parent="CanvasLayer" unique_id=546841690]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 129.0
+offset_top = 144.0
+offset_right = 831.0
+offset_bottom = 396.0
+mouse_filter = 2
+
+[node name="VictoryBackground" type="ColorRect" parent="CanvasLayer/VictoryPanel" unique_id=1013773579]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 252.0
+color = Color(0.06, 0.08, 0.14, 0.98)
+
+[node name="VictoryTitle" type="Label" parent="CanvasLayer/VictoryPanel" unique_id=1029586739]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 36.0
+offset_right = 600.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 54
+text = "MOONBOUND"
+
+[node name="VictorySubtitle" type="Label" parent="CanvasLayer/VictoryPanel" unique_id=66918402]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 99.0
+offset_right = 600.0
+offset_bottom = 135.0
+theme_override_colors/font_color = Color(0.78, 0.84, 1, 1)
+theme_override_font_sizes/font_size = 36
+text = "THE END"
+
+[node name="VictoryMessage" type="Label" parent="CanvasLayer/VictoryPanel" unique_id=1495728476]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 150.0
+offset_right = 570.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "The Cave Guardian has been defeated."
+
+[node name="VictoryAudio" type="AudioStreamPlayer" parent="CanvasLayer" unique_id=1536976237]
+
+[node name="DefeatPanel" type="Control" parent="CanvasLayer" unique_id=779249832]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 129.0
+offset_top = 144.0
+offset_right = 831.0
+offset_bottom = 396.0
+mouse_filter = 2
+
+[node name="DefeatBackground" type="ColorRect" parent="CanvasLayer/DefeatPanel" unique_id=973234099]
+layout_mode = 0
+offset_right = 702.0
+offset_bottom = 252.0
+color = Color(0.14, 0.06, 0.08, 0.98)
+
+[node name="DefeatTitle" type="Label" parent="CanvasLayer/DefeatPanel" unique_id=375601025]
+layout_mode = 0
+offset_left = 105.0
+offset_top = 36.0
+offset_right = 600.0
+offset_bottom = 99.0
+theme_override_colors/font_color = Color(0.95, 0.67, 0.67, 1)
+theme_override_font_sizes/font_size = 54
+text = "YOU WERE DEFEATED"
+
+[node name="DefeatMessage" type="Label" parent="CanvasLayer/DefeatPanel" unique_id=906741553]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 150.0
+offset_right = 570.0
+offset_bottom = 180.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 24
+text = "The Cave Guardian proved too strong."

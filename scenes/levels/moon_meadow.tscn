@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/meadow_platform_c.tscn" id="14_varc"]
 [ext_resource type="PackedScene" path="res://scenes/world/meadow_ground.tscn" id="15_ground"]
 [ext_resource type="PackedScene" path="res://scenes/world/meadow_ground_final.tscn" id="16_ground_final"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boar.tscn" id="17_boar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
 size = Vector2(42, 10)
@@ -977,6 +978,36 @@ offset_bottom = 225.0
 theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
 theme_override_font_sizes/font_size = 24
 text = "Press R to restart"
+
+[node name="Boar1" parent="." unique_id=900100001 instance=ExtResource("17_boar")]
+position = Vector2(521, 114)
+patrol_min = 470.0
+patrol_max = 570.0
+speed = 37.0
+
+[node name="Boar2" parent="." unique_id=900100002 instance=ExtResource("17_boar")]
+position = Vector2(1052, 72)
+patrol_min = 990.0
+patrol_max = 1110.0
+speed = 37.0
+
+[node name="Boar3" parent="." unique_id=900100003 instance=ExtResource("17_boar")]
+position = Vector2(1495, 121)
+patrol_min = 1440.0
+patrol_max = 1540.0
+speed = 37.0
+
+[node name="Boar4" parent="." unique_id=900100004 instance=ExtResource("17_boar")]
+position = Vector2(290, 168)
+patrol_min = 230.0
+patrol_max = 430.0
+speed = 37.0
+
+[node name="Boar5" parent="." unique_id=900100005 instance=ExtResource("17_boar")]
+position = Vector2(1400, 168)
+patrol_min = 1330.0
+patrol_max = 1520.0
+speed = 37.0
 
 [connection signal="body_entered" from="Hazard" to="." method="_on_hazard_body_entered"]
 [connection signal="body_entered" from="Hazard2" to="." method="_on_hazard_body_entered"]

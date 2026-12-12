@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/projectiles/stone_fragment.gd" id="1_proj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stone"]
+size = Vector2(10, 10)
+
+[node name="StoneFragment" type="Area2D"]
+monitoring = true
+script = ExtResource("1_proj")
+collision_layer = 0
+collision_mask = 1
+
+[node name="Visual" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_stone")

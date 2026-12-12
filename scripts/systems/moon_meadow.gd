@@ -3,6 +3,7 @@ extends Node2D
 const SPAWN_POSITION := Vector2(64, 156)
 const FALL_RECOVERY_Y := 260.0
 const LEVEL_RIGHT_BOUNDARY := 1900
+const NEXT_LEVEL_SCENE := "res://scenes/levels/whispering_woods.tscn"
 
 @onready var player: MoonboundPlayer = $Player
 @onready var camera: Camera2D = $Player/Camera2D
@@ -23,6 +24,9 @@ func _ready() -> void:
 		star.collected.connect(_on_star_collected)
 	total_stars = get_tree().get_nodes_in_group("stars").size()
 	_update_star_counter()
+	var am := get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.call("play_music", "moon_meadow")
 
 
 func _process(_delta: float) -> void:
@@ -53,6 +57,13 @@ func _on_exit_body_entered(body: Node2D) -> void:
 	player.set_physics_process(false)
 	completion_stars.text = "Stars Collected: %d/%d" % [stars_collected, total_stars]
 	completion_panel.visible = true
+
+	# Transition to next level
+	var next_scene := load(NEXT_LEVEL_SCENE)
+	if next_scene != null:
+		# Defer the scene change so CollisionObject nodes are not removed
+		# during the physics callback (body_entered) that triggered this handler.
+		get_tree().call_deferred("change_scene_to_file", NEXT_LEVEL_SCENE)
 
 
 func _respawn_player() -> void:

@@ -29,4 +29,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is MoonboundPlayer:
 		collected.emit()
+		var am := get_node_or_null("/root/AudioManager")
+		if am != null:
+			am.call("play_sfx", "collect")
 		queue_free()

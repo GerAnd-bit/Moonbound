@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4kagp6npbhy3"]
 
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://dt0tu8qv7nj4r" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://boxw3cuu0deti" path="res://scripts/systems/starfall_cave.gd" id="2_level"]
 [ext_resource type="Texture2D" uid="uid://dsw1i8jh5jqqo" path="res://art/backgrounds/L4_Near_Rocks_processed_960x540.png" id="7_near"]
 [ext_resource type="Texture2D" uid="uid://c0uqa2d0qgk4e" path="res://art/backgrounds/L5_Foreground_Frame_processed_960x540.png" id="8_foreground"]
@@ -186,7 +186,7 @@ position = Vector2(-4, -45)
 shape = SubResource("RectangleShape2D_exit")
 
 [node name="Player" parent="." unique_id=1736260451 instance=ExtResource("1_player")]
-position = Vector2(85, 88)
+position = Vector2(81, 81)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=643958944]
 

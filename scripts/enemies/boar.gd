@@ -16,6 +16,18 @@ var defeated := false
 func _ready() -> void:
 	_start_x = position.x
 	_visual.play("Walk")
+	body_entered.connect(_on_body_entered)
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if defeated:
+		return
+	if body is MoonboundPlayer:
+		if body.is_invulnerable:
+			return
+		var level := get_parent()
+		if level != null and level.has_method("_on_hazard_body_entered"):
+			level.call("_on_hazard_body_entered", body)
 
 
 func _process(delta: float) -> void:
@@ -40,6 +52,9 @@ func take_projectile_hit() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	_visual.visible = false
+	var am := get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.call("play_sfx", "defeat")
 	_spawn_death_effect()
 	queue_free()
 

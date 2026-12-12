@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://game_complete_0001"]
+
+[ext_resource type="Script" path="res://scenes/main/game_complete.gd" id="1_complete"]
+
+[sub_resource type="StyleBoxFlat" id="style_button"]
+bg_color = Color(0.1, 0.14, 0.25, 1)
+bg_color_focused = Color(0.15, 0.2, 0.3, 1)
+bg_color_pressed = Color(0.2, 0.25, 0.35, 1)
+font_color = Color(1, 0.87, 0.32, 1)
+font_color_pressed = Color(1, 1, 1, 1)
+border_width = Vector2(2, 2)
+border_color = Color(0.3, 0.4, 0.5, 1)
+
+[node name="GameComplete" type="Control" unique_id=9876543210]
+script = ExtResource("1_complete")
+anchors_preset = 15
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=9876543211]
+anchors_preset = 15
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=9876543212]
+layout_mode = 1
+anchors_preset = 1
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 72
+text = "GAME COMPLETE"
+
+[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=9876543213]
+layout_mode = 1
+anchors_preset = 1
+size_flags_vertical = 1
+custom_minimum_size = Vector2(300, 60)
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styleboxes/normal = SubResource("style_button")
+text = "Main Menu"

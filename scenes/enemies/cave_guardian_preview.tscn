@@ -1,0 +1,29 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/cave_guardian_preview.gd" id="1_preview"]
+[ext_resource type="SpriteFrames" path="res://scenes/enemies/cave_guardian_frames.tres" id="2_frames"]
+
+[node name="CaveGuardianPreview" type="Node2D"]
+script = ExtResource("1_preview")
+
+[node name="NeutralBackground" type="ColorRect" parent="."]
+position = Vector2(0, 0)
+size = Vector2(960, 540)
+color = Color(0.18, 0.20, 0.24, 1)
+z_index = -10
+
+[node name="CaveGuardian" type="AnimatedSprite2D" parent="."]
+position = Vector2(480, 270)
+sprite_frames = ExtResource("2_frames")
+texture_filter = 1
+animation = &"idle"
+autoplay = true
+scale = Vector2(1, 1)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="AnimationLabel" type="Label" parent="UI"]
+position = Vector2(12, 12)
+theme_override_colors/font_color = Color(0.9, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+text = "Animation: idle   (press 1-5 to switch)"

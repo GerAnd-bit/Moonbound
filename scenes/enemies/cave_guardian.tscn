@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/cave_guardian.gd" id="1_guardian"]
+[ext_resource type="SpriteFrames" path="res://scenes/enemies/cave_guardian_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guardian"]
+size = Vector2(34, 40)
+
+[node name="CaveGuardian" type="Area2D"]
+monitoring = true
+script = ExtResource("1_guardian")
+hp = 30
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+texture_filter = 1
+animation = &"idle"
+autoplay = true
+scale = Vector2(0.45, 0.45)
+
+[node name="Muzzle" type="Marker2D" parent="."]
+position = Vector2(22, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_guardian")

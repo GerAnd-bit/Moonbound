@@ -75,6 +75,9 @@ func take_projectile_hit() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	_visual.visible = false
+	var am := get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.call("play_sfx", "defeat")
 	_spawn_death_effect()
 	get_parent().queue_free()
 

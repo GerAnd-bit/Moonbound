@@ -1,0 +1,154 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/idle_01.png" id="1_idle_01"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/idle_02.png" id="2_idle_02"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/idle_03.png" id="3_idle_03"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/idle_04.png" id="4_idle_04"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/idle_05.png" id="5_idle_05"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/idle_06.png" id="6_idle_06"]
+
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/move_01.png" id="7_move_01"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/move_02.png" id="8_move_02"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/move_03.png" id="9_move_03"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/move_04.png" id="10_move_04"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/move_05.png" id="11_move_05"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/move_06.png" id="12_move_06"]
+
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/attack_01.png" id="13_attack_01"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/attack_02.png" id="14_attack_02"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/attack_03.png" id="15_attack_03"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/attack_04.png" id="16_attack_04"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/attack_05.png" id="17_attack_05"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/attack_06.png" id="18_attack_06"]
+
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/hit_01.png" id="19_hit_01"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/hit_02.png" id="20_hit_02"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/hit_03.png" id="21_hit_03"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/hit_04.png" id="22_hit_04"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/hit_05.png" id="23_hit_05"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/hit_06.png" id="24_hit_06"]
+
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/defeat_01.png" id="25_defeat_01"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/defeat_02.png" id="26_defeat_02"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/defeat_03.png" id="27_defeat_03"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/defeat_04.png" id="28_defeat_04"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/defeat_05.png" id="29_defeat_05"]
+[ext_resource type="Texture2D" path="res://art/characters/cave_guardian/frames/defeat_06.png" id="30_defeat_06"]
+
+[resource]
+animations = [{
+	"frames": [{
+		"duration": 0.125,
+		"texture": ExtResource("1_idle_01")
+	}, {
+		"duration": 0.125,
+		"texture": ExtResource("2_idle_02")
+	}, {
+		"duration": 0.125,
+		"texture": ExtResource("3_idle_03")
+	}, {
+		"duration": 0.125,
+		"texture": ExtResource("4_idle_04")
+	}, {
+		"duration": 0.125,
+		"texture": ExtResource("5_idle_05")
+	}, {
+		"duration": 0.125,
+		"texture": ExtResource("6_idle_06")
+	}],
+	"loop": 1,
+	"name": &"idle",
+	"speed": 1.0
+}, {
+	"frames": [{
+		"duration": 0.1,
+		"texture": ExtResource("7_move_01")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("8_move_02")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("9_move_03")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("10_move_04")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("11_move_05")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("12_move_06")
+	}],
+	"loop": 1,
+	"name": &"move",
+	"speed": 1.0
+}, {
+	"frames": [{
+		"duration": 0.08333,
+		"texture": ExtResource("13_attack_01")
+	}, {
+		"duration": 0.08333,
+		"texture": ExtResource("14_attack_02")
+	}, {
+		"duration": 0.08333,
+		"texture": ExtResource("15_attack_03")
+	}, {
+		"duration": 0.08333,
+		"texture": ExtResource("16_attack_04")
+	}, {
+		"duration": 0.08333,
+		"texture": ExtResource("17_attack_05")
+	}, {
+		"duration": 0.08333,
+		"texture": ExtResource("18_attack_06")
+	}],
+	"loop": 0,
+	"name": &"attack",
+	"speed": 1.0
+}, {
+	"frames": [{
+		"duration": 0.1,
+		"texture": ExtResource("19_hit_01")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("20_hit_02")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("21_hit_03")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("22_hit_04")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("23_hit_05")
+	}, {
+		"duration": 0.1,
+		"texture": ExtResource("24_hit_06")
+	}],
+	"loop": 0,
+	"name": &"hit",
+	"speed": 1.0
+}, {
+	"frames": [{
+		"duration": 0.16667,
+		"texture": ExtResource("25_defeat_01")
+	}, {
+		"duration": 0.16667,
+		"texture": ExtResource("26_defeat_02")
+	}, {
+		"duration": 0.16667,
+		"texture": ExtResource("27_defeat_03")
+	}, {
+		"duration": 0.16667,
+		"texture": ExtResource("28_defeat_04")
+	}, {
+		"duration": 0.16667,
+		"texture": ExtResource("29_defeat_05")
+	}, {
+		"duration": 0.16667,
+		"texture": ExtResource("30_defeat_06")
+	}],
+	"loop": 0,
+	"name": &"defeat",
+	"speed": 1.0
+}]

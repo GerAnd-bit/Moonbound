@@ -1,7 +1,7 @@
 extends Area2D
 
 const SPEED := 300.0
-const MAX_DISTANCE := 270.0
+const MAX_DISTANCE := 500.0
 
 var _dir := 1.0
 var _travelled := 0.0
@@ -41,9 +41,13 @@ func _spend() -> void:
 func _on_area_entered(area: Area2D) -> void:
 	if _spent:
 		return
-	if area.has_method("take_projectile_hit"):
-		area.take_projectile_hit()
-		_spend()
+	# Damage is applied by the target's own area handler (the Cave Guardian).
+	# The lantern only spends itself and plays its impact sound here, so a
+	# single projectile hit never deals duplicate damage.
+	var am := get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.call("play_sfx", "lantern_impact")
+	_spend()
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -51,4 +55,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if body is MoonboundPlayer:
 		return
+	var am := get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.call("play_sfx", "lantern_impact")
 	_spend()

@@ -11,10 +11,17 @@ const JUMP_BUFFER_TIME := 0.12
 const SHOOT_COOLDOWN := 0.45
 const LANTERN_OFFSET := Vector2(5.0, 0.0)
 const PROJECTILE_SCENE := preload("res://scenes/projectiles/lantern_fire.tscn")
+const MAX_HP := 3
+const INVULN_TIME := 1.0
 
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
 var _shoot_cooldown := 0.0
+var current_hp := MAX_HP
+var is_invulnerable := false
+var invuln_timer := 0.0
+var blink_timer := 0.0
+signal damaged(new_hp: int)
 
 @onready var _visual: AnimatedSprite2D = $Visual
 var _current_animation: StringName = "Idle"
@@ -43,6 +50,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+		var am := get_node_or_null("/root/AudioManager")
+		if am != null:
+			am.call("play_sfx", "jump")
 
 	if Input.is_action_just_released("jump") and velocity.y < JUMP_VELOCITY * 0.45:
 		velocity.y *= 0.45
@@ -57,6 +67,19 @@ func _physics_process(delta: float) -> void:
 	_visual.flip_h = not _facing_right
 
 	move_and_slide()
+
+	# Invulnerability blinking
+	if is_invulnerable:
+		invuln_timer -= delta
+		blink_timer += delta
+		if invuln_timer <= 0.0:
+			is_invulnerable = false
+			_visual.modulate = Color(1, 1, 1, 1)
+			blink_timer = 0.0
+		else:
+			if blink_timer >= 0.1:
+				blink_timer = 0.0
+				_visual.modulate.a = 0.4 if _visual.modulate.a >= 1.0 else 1.0
 
 	if is_on_floor():
 		var desired := "Walk" if direction != 0.0 else "Idle"
@@ -79,6 +102,22 @@ func _shoot() -> void:
 	projectile.setup(dir)
 	get_parent().add_child(projectile)
 	projectile.global_position = global_position + Vector2(LANTERN_OFFSET.x * dir, LANTERN_OFFSET.y)
+	var am := get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.call("play_sfx", "shoot")
+
+
+func take_damage(amount: int = 1) -> void:
+	if is_invulnerable:
+		return
+	current_hp = max(0, current_hp - amount)
+	is_invulnerable = true
+	invuln_timer = INVULN_TIME
+	blink_timer = 0.0
+	damaged.emit(current_hp)
+	var am := get_node_or_null("/root/AudioManager")
+	if am != null:
+		am.call("play_sfx", "damage")
 
 
 func respawn_at(spawn_position: Vector2) -> void:
@@ -86,3 +125,7 @@ func respawn_at(spawn_position: Vector2) -> void:
 	velocity = Vector2.ZERO
 	_coyote_timer = 0.0
 	_jump_buffer_timer = 0.0
+	is_invulnerable = false
+	invuln_timer = 0.0
+	blink_timer = 0.0
+	_visual.modulate = Color(1, 1, 1, 1)

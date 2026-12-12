@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bv41x2obt6bu5"]
 
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://dt0tu8qv7nj4r" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/forest_platform.tscn" id="2_platform"]
 [ext_resource type="Script" uid="uid://coxop5meweu2b" path="res://scripts/systems/whispering_woods.gd" id="3_level"]
 [ext_resource type="PackedScene" path="res://scenes/world/star.tscn" id="4_star"]
@@ -139,6 +139,14 @@ scale = Vector2(1.5, 1)
 
 [node name="A2" parent="." unique_id=362904938 instance=ExtResource("13_varb")]
 position = Vector2(1092, 508)
+scale = Vector2(1.5, 1)
+
+[node name="A5" parent="." unique_id=1767628096 instance=ExtResource("13_varb")]
+position = Vector2(1232, 480)
+scale = Vector2(1.5, 1)
+
+[node name="A6" parent="." unique_id=1344798433 instance=ExtResource("13_varb")]
+position = Vector2(1369, 456)
 scale = Vector2(1.5, 1)
 
 [node name="A3" parent="." unique_id=977014225 instance=ExtResource("14_varc")]
@@ -309,6 +317,8 @@ position = Vector2(1350, 525)
 
 [node name="Visual" type="Sprite2D" parent="Hazard4" unique_id=1806791790]
 texture_filter = 1
+position = Vector2(-1.00002, 0)
+scale = Vector2(0.6190466, 1)
 texture = ExtResource("21_spikes")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard4" unique_id=1070800585]
@@ -319,10 +329,12 @@ position = Vector2(1500, 500)
 
 [node name="Visual" type="Sprite2D" parent="Hazard5" unique_id=236524732]
 texture_filter = 1
-position = Vector2(0, -3)
+position = Vector2(32, -1)
+scale = Vector2(1, 0.875)
 texture = ExtResource("20_cactus")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard5" unique_id=1185356819]
+position = Vector2(32, -1)
 shape = SubResource("RectangleShape2D_hazard")
 
 [node name="Hazard6" type="Area2D" parent="." unique_id=43463350]
@@ -531,6 +543,22 @@ collision_mask = 51
 patrol_min = 1600.0
 patrol_max = 1646.0
 
+[node name="Bat3" parent="." unique_id=900200003 instance=ExtResource("18_bat")]
+position = Vector2(500, 300)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 420.0
+patrol_max = 580.0
+speed = 26.0
+
+[node name="Bat4" parent="." unique_id=900200004 instance=ExtResource("18_bat")]
+position = Vector2(1400, 200)
+collision_layer = 51
+collision_mask = 51
+patrol_min = 1320.0
+patrol_max = 1480.0
+speed = 26.0
+
 [node name="Boar2" parent="." unique_id=939589268 instance=ExtResource("17_boar")]
 position = Vector2(1053, 490)
 patrol_min = 1054.0
@@ -609,5 +637,6 @@ text = "Press R to restart"
 [connection signal="body_entered" from="Boar3" to="." method="_on_hazard_body_entered"]
 [connection signal="body_entered" from="Bat" to="." method="_on_hazard_body_entered"]
 [connection signal="body_entered" from="Bat2" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Bat3" to="." method="_on_hazard_body_entered"]
+[connection signal="body_entered" from="Bat4" to="." method="_on_hazard_body_entered"]
 [connection signal="body_entered" from="Boar2" to="." method="_on_hazard_body_entered"]
-[connection signal="body_entered" from="Spider/Body" to="." method="_on_hazard_body_entered"]
