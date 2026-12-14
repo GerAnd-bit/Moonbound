@@ -13,11 +13,11 @@ const THEME_MOON_MEADOW := "moon_meadow"
 const THEME_STARFALL_CAVE := "starfall_cave"
 const THEME_WHISPERING_WOODS := "whispering_woods"
 const THEME_GUARDIAN_ARENA := "guardian_arena"
-const THEME_VICTORY := "victory"
 const THEME_MOON_MEADOW_STREAM_PATH := "res://assets/audio/music/Meadow.ogg"
 const THEME_WHISPERING_WOODS_STREAM_PATH := "res://assets/audio/music/Whispering_Woods.ogg"
 const THEME_STARFALL_CAVE_STREAM_PATH := "res://assets/audio/music/Starfall_Cave.ogg"
 const THEME_GUARDIAN_ARENA_STREAM_PATH := "res://assets/audio/music/Guardian_Arena.ogg"
+const THEME_VICTORY_STREAM_PATH := "res://assets/audio/music/Victory.ogg"
 
 #=============================================================================
 # Note frequencies (Hz)
@@ -115,12 +115,7 @@ var music_stream: AudioStream = null
 var whispering_woods_stream: AudioStream = null
 var starfall_cave_stream: AudioStream = null
 var guardian_arena_stream: AudioStream = null
-
-# Victory fanfare playback state. The fanfare is generated procedurally and
-# played through sfx_player, which lives on this autoload and therefore
-# persists across scene transitions so the fanfare is not cut off.
-var fanfare_playing := false
-var fanfare_frames_remaining := 0
+var victory_stream: AudioStream = null
 
 #=============================================================================
 # Music Theme Data
@@ -275,44 +270,6 @@ var theme_guardian_arena := {
 	"length_beats": 8.0,
 }
 
-var theme_victory := {
-	"tempo": 1.667,
-	"events": [
-		[0.0, 2.0, NOTE_C3, 0.30, 1],
-		[0.0, 2.0, NOTE_E3, 0.30, 1],
-		[0.0, 2.0, NOTE_G3, 0.30, 1],
-		[2.0, 2.0, NOTE_F2, 0.30, 1],
-		[2.0, 2.0, NOTE_A2, 0.30, 1],
-		[2.0, 2.0, NOTE_C3, 0.30, 1],
-		[4.0, 2.0, NOTE_G2, 0.30, 1],
-		[4.0, 2.0, NOTE_B2, 0.30, 1],
-		[4.0, 2.0, NOTE_D3, 0.30, 1],
-		[6.0, 2.0, NOTE_C3, 0.30, 1],
-		[6.0, 2.0, NOTE_E3, 0.30, 1],
-		[6.0, 2.0, NOTE_G3, 0.30, 1],
-		[0.0, 0.5, NOTE_C4, 0.50, 0],
-		[0.5, 0.5, NOTE_E4, 0.50, 0],
-		[1.0, 0.5, NOTE_G4, 0.50, 0],
-		[1.5, 0.5, NOTE_C5, 0.50, 0],
-		[2.0, 0.5, NOTE_G4, 0.50, 0],
-		[2.5, 0.5, NOTE_E4, 0.50, 0],
-		[3.0, 0.5, NOTE_C4, 0.50, 0],
-		[3.5, 0.5, NOTE_G4, 0.50, 0],
-		[4.0, 0.5, NOTE_A4, 0.50, 0],
-		[4.5, 0.5, NOTE_C5, 0.50, 0],
-		[5.0, 0.5, NOTE_E5, 0.50, 0],
-		[5.5, 0.5, NOTE_G5, 0.50, 0],
-		[6.0, 1.0, NOTE_C5, 0.60, 0],
-		[7.0, 1.0, NOTE_E5, 0.60, 0],
-		[8.0, 2.0, NOTE_C6, 0.70, 0],
-		[0.0, 2.0, NOTE_C2, 0.35, 2],
-		[2.0, 2.0, NOTE_F1, 0.35, 2],
-		[4.0, 2.0, NOTE_G1, 0.35, 2],
-		[6.0, 2.0, NOTE_C2, 0.35, 2],
-	],
-	"length_beats": 10.0,
-}
-
 #=============================================================================
 # Initialization
 #=============================================================================
@@ -348,6 +305,10 @@ func _create_audio_players() -> void:
 	guardian_arena_stream = load(THEME_GUARDIAN_ARENA_STREAM_PATH)
 	if guardian_arena_stream == null:
 		print("[AudioManager] Failed to load music stream: %s" % [THEME_GUARDIAN_ARENA_STREAM_PATH])
+
+	victory_stream = load(THEME_VICTORY_STREAM_PATH)
+	if victory_stream == null:
+		print("[AudioManager] Failed to load music stream: %s" % [THEME_VICTORY_STREAM_PATH])
 
 	sfx_player = AudioStreamPlayer.new()
 	sfx_player.bus = "SFX"
@@ -430,64 +391,24 @@ func stop_music() -> void:
 	current_theme = ""
 	fade_active = false
 
-
-func play_victory_fanfare(freqs: PackedFloat32Array, durs: PackedFloat32Array) -> float:
+func play_victory_track() -> float:
 	# Stop the arena music so it does not overlap or restart during victory.
 	music_player.stop()
 	_music_playing = false
+	current_theme = ""
 	_current_theme_data = {}
 
-	# Generate the full fanfare buffer up front and play it through sfx_player.
-	# sfx_player belongs to this autoload, so playback survives scene changes.
-	var total_duration := 0.0
-	for d in durs:
-		total_duration += d
-	var total_frames := int(total_duration * SAMPLE_RATE)
-	if total_frames <= 0 or freqs.size() == 0:
-		fanfare_playing = false
-		fanfare_frames_remaining = 0
-		return 0.0
+	# Play the pre-generated victory track once on the persistent music player.
+	# The music player lives on this autoload, so playback survives scene
+	# transitions, and because it uses the Music bus it is not interrupted by
+	# SFX played on the SFX bus.
+	if victory_stream != null:
+		victory_stream.loop = false
+		music_player.stream = victory_stream
+		music_player.play()
+		return victory_stream.get_length()
+	return 0.0
 
-	var buffer := PackedVector2Array()
-	buffer.resize(total_frames)
-	var note_idx := 0
-	var sample_in_note := 0
-	var samples_in_note := int(durs[0] * SAMPLE_RATE)
-	for i in range(total_frames):
-		if note_idx >= freqs.size():
-			break
-		var freq := freqs[note_idx]
-		var t := sample_in_note / SAMPLE_RATE
-		var env: float = clamp(min(1.0, t * 3.0) * max(0.0, 1.0 - t * 1.5), 0.0, 1.0)
-		var value := 0.0
-		if sin(2.0 * PI * freq * t) > 0:
-			value += 0.4
-		else:
-			value -= 0.4
-		if sin(4.0 * PI * freq * t) > 0:
-			value += 0.1
-		else:
-			value -= 0.1
-		value = clamp(value * env, -1.0, 1.0)
-		buffer[i] = Vector2(value, value)
-		sample_in_note += 1
-		if sample_in_note >= samples_in_note:
-			sample_in_note = 0
-			note_idx += 1
-			if note_idx < freqs.size():
-				samples_in_note = int(durs[note_idx] * SAMPLE_RATE)
-
-	var gen = AudioStreamGenerator.new()
-	gen.mix_rate = SAMPLE_RATE
-	sfx_player.stream = gen
-	sfx_player.play()
-	var playback = sfx_player.get_stream_playback() as AudioStreamGeneratorPlayback
-	if playback:
-		playback.push_buffer(buffer)
-
-	fanfare_playing = true
-	fanfare_frames_remaining = total_frames
-	return total_duration
 
 func _update_music(delta: float) -> void:
 	if fade_active:
@@ -573,7 +494,6 @@ func _get_theme_data(theme: String) -> Dictionary:
 		THEME_STARFALL_CAVE: return theme_starfall_cave
 		THEME_WHISPERING_WOODS: return theme_whispering_woods
 		THEME_GUARDIAN_ARENA: return theme_guardian_arena
-		THEME_VICTORY: return theme_victory
 		_: return {}
 
 func _generate_music_buffer(delta: float) -> void:
@@ -856,8 +776,3 @@ func _buffer_guardian_stone(buffer: PackedVector2Array) -> void:
 #=============================================================================
 func _process(delta: float) -> void:
 	_update_music(delta)
-	if fanfare_playing:
-		fanfare_frames_remaining -= int(SAMPLE_RATE * delta)
-		if fanfare_frames_remaining <= 0:
-			fanfare_playing = false
-			fanfare_frames_remaining = 0

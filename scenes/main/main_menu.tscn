@@ -36,6 +36,17 @@ theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
 theme_override_font_sizes/font_size = 72
 text = "MOONBOUND"
 
+[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1234567895]
+layout_mode = 1
+anchors_preset = 1
+size_flags_vertical = 1
+custom_minimum_size = Vector2(300, 60)
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styleboxes/normal = SubResource("style_button")
+text = "Continue"
+disabled = true
+
 [node name="NewGameButton" type="Button" parent="VBoxContainer" unique_id=1234567893]
 layout_mode = 1
 anchors_preset = 1
@@ -46,6 +57,14 @@ theme_override_font_sizes/font_size = 36
 theme_override_styleboxes/normal = SubResource("style_button")
 text = "New Game"
 
+[node name="ProgressionLabel" type="Label" parent="VBoxContainer" unique_id=1234567896]
+layout_mode = 1
+anchors_preset = 1
+size_flags_vertical = 1
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 24
+text = ""
+
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1234567894]
 layout_mode = 1
 anchors_preset = 1
@@ -55,3 +74,9 @@ theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
 theme_override_font_sizes/font_size = 36
 theme_override_styleboxes/normal = SubResource("style_button")
 text = "Quit"
+
+[node name="OverwriteDialog" type="AcceptDialog" parent="." unique_id=1234567897]
+title = "Overwrite saved progress?"
+dialog_text = "A saved game exists. Starting New Game will overwrite your progress. Continue?"
+ok_button_text = "Yes"
+cancel_button_text = "Cancel"

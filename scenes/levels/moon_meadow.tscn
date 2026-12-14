@@ -970,14 +970,28 @@ theme_override_font_sizes/font_size = 30
 text = "Stars Collected: 0/10"
 
 [node name="RestartHint" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=1559526493]
-layout_mode = 0
-offset_left = 150.0
-offset_top = 183.0
-offset_right = 570.0
-offset_bottom = 225.0
-theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
-theme_override_font_sizes/font_size = 24
-text = "Press R to restart"
+  layout_mode = 0
+  offset_left = 150.0
+  offset_top = 183.0
+  offset_right = 570.0
+  offset_bottom = 225.0
+  theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
+  theme_override_font_sizes/font_size = 24
+  text = "Press R to restart"
+
+[node name="ExitHint" type="Label" parent="CanvasLayer" unique_id=888100001]
+  layout_mode = 0
+  offset_left = 260.0
+  offset_top = 440.0
+  offset_right = 700.0
+  offset_bottom = 480.0
+  theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+  theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+  theme_override_constants/shadow_offset_x = 2
+  theme_override_constants/shadow_offset_y = 2
+  theme_override_font_sizes/font_size = 24
+  text = ""
+  visible = false
 
 [node name="Boar1" parent="." unique_id=900100001 instance=ExtResource("17_boar")]
 position = Vector2(521, 114)

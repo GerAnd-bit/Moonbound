@@ -3,10 +3,17 @@ extends Node2D
 const BOSS_HP := 30
 const PLAYER_MAX_HP := 3
 const PLAYER_INVULN_TIME := 1.0
+const SPAWN_PROTECTION_TIME := 2.0
 const GAME_COMPLETE_SCENE := "res://scenes/main/game_complete.tscn"
 
-const FANFARE_FREQS: PackedFloat32Array = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 261.63, 329.63, 392.00, 523.25, 659.25, 523.25]
-const FANFARE_DURS: PackedFloat32Array = [0.25, 0.25, 0.25, 0.50, 0.25, 0.25, 0.50, 0.25, 0.25, 0.25, 0.25, 1.00]
+# Visible playable screen boundaries in world space. With a 2x zoom camera the
+# viewport covers exactly [center - 240, center + 240], and the camera is
+# clamped to [limit_left, limit_right] = [220, 700], so the visible world X
+# range is [220, 700]. Offset by half the player's collision width (12 px ->
+# 6 px) so the player stays fully visible at both edges.
+const SCREEN_LEFT := 220.0
+const SCREEN_RIGHT := 700.0
+const PLAYER_HALF_WIDTH := 6.0
 
 @onready var player: MoonboundPlayer = $Player
 @onready var camera: Camera2D = $Player/Camera2D
@@ -55,10 +62,11 @@ func _ready() -> void:
 	guardian.boss_defeated.connect(_on_boss_defeated)
 	guardian.hp_changed.connect(_update_boss_hud)
 
-	# Initialize player health
+	# Initialize player health and grant temporary spawn protection so the
+	# boss cannot immediately damage the player after a full arena restart.
 	player.current_hp = PLAYER_MAX_HP
-	player.is_invulnerable = false
-	player.invuln_timer = 0.0
+	player.is_invulnerable = true
+	player.invuln_timer = SPAWN_PROTECTION_TIME
 	player.damaged.connect(_on_player_damaged)
 
 	# Create heart sprites
@@ -97,7 +105,21 @@ func _process(delta: float) -> void:
 		return
 
 	if player.global_position.y > 720.0:
-		player.respawn_at(Vector2(280, 490))
+		player.respawn_at(_arena_spawn)
+
+	# Keep the player inside the visible playable screen area so they cannot
+	# walk off the left or right edge. Jumping, falling, and platform
+	# traversal are unaffected; only horizontal position is clamped at the
+	# screen edges, and horizontal velocity is zeroed there so the player
+	# rests against the boundary instead of jittering.
+	var left_limit := SCREEN_LEFT + PLAYER_HALF_WIDTH
+	var right_limit := SCREEN_RIGHT - PLAYER_HALF_WIDTH
+	if player.global_position.x < left_limit:
+		player.global_position.x = left_limit
+		player.velocity.x = 0.0
+	elif player.global_position.x > right_limit:
+		player.global_position.x = right_limit
+		player.velocity.x = 0.0
 
 
 func _create_heart_sprites() -> void:
@@ -172,13 +194,17 @@ func _on_boss_defeated() -> void:
 	_show_hud(false)
 	victory_panel.visible = true
 
-	# Stop the arena music and play the victory fanfare through the persistent
-	# AudioManager so it is not cut off by the scene transition. Transition to
-	# Game Complete only once the fanfare has finished playing.
+	var save_manager := get_node_or_null("/root/SaveManager")
+	if save_manager != null:
+		save_manager.record_boss_victory()
+
+	# Stop the arena music and play the victory track once through the
+	# persistent AudioManager music player. Transition to Game Complete only
+	# once the track has finished playing.
 	var am := get_node_or_null("/root/AudioManager")
 	if am != null:
 		am.call("stop_music")
-		var duration := float(am.call("play_victory_fanfare", FANFARE_FREQS, FANFARE_DURS))
+		var duration := float(am.call("play_victory_track"))
 		var timer := get_tree().create_timer(duration, true)
 		timer.timeout.connect(_transition_to_game_complete)
 
@@ -208,7 +234,8 @@ func _on_player_defeated() -> void:
 
 
 func _restart_arena() -> void:
-	player_defeated = false
-	defeat_panel.visible = false
-	_show_hud(true)
+	# Full arena restart: reload the scene so the encounter is completely
+	# fresh. The player returns to the original arena spawn with full HP, the
+	# Guardian returns to its original spawn with HP reset to 30 and a fresh
+	# AI state, and all active projectiles are removed by the reload.
 	get_tree().reload_current_scene()

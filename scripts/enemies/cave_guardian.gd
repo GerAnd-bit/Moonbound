@@ -26,7 +26,7 @@ signal hp_changed
 
 # Patrol movement - slow, deliberate horizontal pacing around spawn.
 @export var patrol_range := 50.0
-@export var patrol_speed := 60.0
+@export var patrol_speed := 120.0
 @export var patrol_pause_min := 1.0
 @export var patrol_pause_max := 2.5
 
@@ -35,8 +35,9 @@ signal hp_changed
 @export var movement_min_x: float = -1e10
 @export var movement_max_x: float = 1e10
 
-# Intro patrol - duration before combat begins.
-@export var intro_patrol_duration := 4.0
+# Intro patrol - duration before combat begins. Zero means the boss starts
+# its normal autonomous attack behavior immediately on arena load.
+@export var intro_patrol_duration := 0.0
 
 var _state := STATE_INTRO_PATROL
 var _timer := 0.0
@@ -95,18 +96,17 @@ func _process(delta: float) -> void:
 	if _timer > 0.0:
 		_timer -= delta
 
-	# Temporary visual hit reaction (flinch). Pauses state-machine movement
-	# briefly but does not reset the attack timer or permanently interrupt AI.
+	# Visual hit reaction (flinch). Movement and attack timers continue; only
+	# the visual is affected. The boss never enters a stationary hit state, so
+	# incoming attacks never interrupt its autonomous movement or attack schedule.
 	if _hit_timer > 0.0:
 		_hit_timer -= delta
 		if _hit_timer <= 0.0:
 			_hit_timer = 0.0
-			if _state != STATE_WINDUP and _state != STATE_PREPARE:
-				_visual.play("idle")
-		return
+
 	match _state:
 		STATE_INTRO_PATROL:
-			if _visual.animation != "idle":
+			if _hit_timer <= 0.0 and _visual.animation != "idle":
 				_visual.play("idle")
 			_update_facing()
 			_update_patrol(delta)
@@ -117,7 +117,7 @@ func _process(delta: float) -> void:
 		STATE_PREPARE:
 			_update_facing()
 		STATE_IDLE:
-			if _visual.animation != "idle":
+			if _hit_timer <= 0.0 and _visual.animation != "idle":
 				_visual.play("idle")
 			_update_facing()
 			_update_pursuit(delta)
@@ -127,7 +127,7 @@ func _process(delta: float) -> void:
 		STATE_WINDUP:
 			_update_facing()
 		STATE_COOLDOWN:
-			if _visual.animation != "idle":
+			if _hit_timer <= 0.0 and _visual.animation != "idle":
 				_visual.play("idle")
 			_update_facing()
 			if _timer <= 0.0:
@@ -277,7 +277,6 @@ func _on_area_entered(area: Area2D) -> void:
 	if defeated:
 		return
 	if area.is_in_group("lantern_fire_projectiles"):
-		take_projectile_hit()
 		area.call_deferred("queue_free")
 
 
@@ -319,7 +318,25 @@ func _defeat() -> void:
 	for impact in get_tree().get_nodes_in_group("stone_impacts"):
 		impact.queue_free()
 
-	boss_defeated.emit()
 	var am := get_node_or_null("/root/AudioManager")
 	if am != null:
 		am.call("play_sfx", "defeat")
+
+	boss_defeated.emit()
+
+
+# Reset the Guardian to a fresh encounter state, used when the player respawns
+# after defeat without reloading the whole arena scene.
+func reset() -> void:
+	defeated = false
+	hp = 30
+	_state = STATE_IDLE
+	_timer = attack_cooldown + randf_range(-0.2, 0.2)
+	_hit_timer = 0.0
+	_next_attack_is_fireball = false
+	set_process(true)
+	monitoring = true
+	collision_layer = 1
+	collision_mask = 1
+	_visual.play("idle")
+	_update_facing()
