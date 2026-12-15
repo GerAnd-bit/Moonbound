@@ -1,0 +1,268 @@
+[gd_scene format=3 uid="uid://main_menu_0001"]
+
+[ext_resource type="Script" path="res://scenes/main/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/main_menu_background_clean.png" id="2_background"]
+[ext_resource type="SpriteFrames" path="res://scenes/player/idle_frames.tres" id="3_traveler_frames"]
+
+[sub_resource type="StyleBoxFlat" id="style_button_normal"]
+bg_color = Color(0.05, 0.08, 0.16, 0.94)
+bg_color_focused = Color(0.09, 0.13, 0.22, 1)
+bg_color_pressed = Color(0.13, 0.17, 0.28, 1)
+font_color = Color(1, 0.87, 0.32, 1)
+font_color_pressed = Color(1, 1, 1, 1)
+border_width = Vector2(3, 3)
+border_color = Color(0.95, 0.8, 0.35, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(3, 3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="style_button_focus"]
+bg_color = Color(0.09, 0.13, 0.22, 1)
+bg_color_focused = Color(0.11, 0.16, 0.26, 1)
+bg_color_pressed = Color(0.15, 0.2, 0.32, 1)
+font_color = Color(1, 1, 1, 1)
+font_color_pressed = Color(1, 1, 1, 1)
+border_width = Vector2(3, 3)
+border_color = Color(0.2, 0.85, 1, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(3, 3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="style_button_hover"]
+bg_color = Color(0.075, 0.11, 0.2, 1)
+bg_color_focused = Color(0.09, 0.14, 0.24, 1)
+bg_color_pressed = Color(0.14, 0.18, 0.3, 1)
+font_color = Color(1, 0.95, 0.5, 1)
+font_color_pressed = Color(1, 1, 1, 1)
+border_width = Vector2(3, 3)
+border_color = Color(1, 0.87, 0.32, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(3, 3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="style_button_pressed"]
+bg_color = Color(0.13, 0.17, 0.28, 1)
+border_width = Vector2(3, 3)
+border_color = Color(1, 0.87, 0.32, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(3, 3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="style_panel"]
+bg_color = Color(0.04, 0.06, 0.12, 0.92)
+border_width = Vector2(2, 2)
+border_color = Color(0.95, 0.8, 0.35, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(2, 2)
+shadow_size = 2
+
+[node name="MainMenu" type="Control"]
+script = ExtResource("1_menu")
+anchors_preset = 15
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="Background" type="TextureRect" parent="."]
+anchors_preset = 15
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+texture_filter = 1
+expand_mode = 3
+texture = ExtResource("2_background")
+
+[node name="MoonGlow" type="ColorRect" parent="."]
+anchor_left = 1
+anchor_right = 1
+offset_left = -130
+offset_right = -18
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 24
+offset_bottom = 144
+modulate = Color(1, 0.9, 0.55, 0.05)
+
+[node name="Star1" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+offset_left = 60
+offset_right = 64
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 48
+offset_bottom = 52
+modulate = Color(1, 1, 1, 1)
+
+[node name="Star2" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+offset_left = 230
+offset_right = 234
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 44
+offset_bottom = 48
+modulate = Color(0.95, 0.95, 1, 1)
+
+[node name="Star3" type="ColorRect" parent="."]
+anchor_left = 1
+anchor_right = 1
+offset_left = -112
+offset_right = -108
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 52
+offset_bottom = 56
+modulate = Color(1, 1, 1, 1)
+
+[node name="Star4" type="ColorRect" parent="."]
+anchor_left = 1
+anchor_right = 1
+offset_left = -56
+offset_right = -52
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 104
+offset_bottom = 108
+modulate = Color(0.9, 0.95, 1, 1)
+
+[node name="Star5" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+offset_left = 130
+offset_right = 134
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 108
+offset_bottom = 112
+modulate = Color(1, 1, 0.9, 1)
+
+[node name="Star6" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_right = 0
+offset_left = 360
+offset_right = 364
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 156
+offset_bottom = 160
+modulate = Color(0.9, 0.9, 1, 1)
+
+[node name="TitleShadow" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -208
+offset_right = 212
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 74
+offset_bottom = 142
+theme_override_colors/font_color = Color(0, 0, 0, 0.65)
+theme_override_font_sizes/font_size = 64
+text = "MOONBOUND"
+
+[node name="TitleLabel" type="Label" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -210
+offset_right = 210
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 72
+offset_bottom = 140
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_font_sizes/font_size = 64
+text = "MOONBOUND"
+
+[node name="Traveler" type="AnimatedSprite2D" parent="."]
+position = Vector2(40, 304)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3_traveler_frames")
+animation = &"Idle"
+autoplay = "true"
+texture_filter = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchor_left = 1
+anchor_right = 1
+offset_left = -330
+offset_right = -30
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 190
+offset_bottom = 440
+alignment = 1
+separation = 18
+
+[node name="ContinueButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(300, 66)
+theme_override_styleboxes/normal = SubResource("style_button_normal")
+theme_override_styleboxes/focus = SubResource("style_button_focus")
+theme_override_styleboxes/hover = SubResource("style_button_hover")
+theme_override_styleboxes/pressed = SubResource("style_button_pressed")
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_colors/font_color_focused = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Continue"
+disabled = true
+
+[node name="NewGameButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(300, 66)
+theme_override_styleboxes/normal = SubResource("style_button_normal")
+theme_override_styleboxes/focus = SubResource("style_button_focus")
+theme_override_styleboxes/hover = SubResource("style_button_hover")
+theme_override_styleboxes/pressed = SubResource("style_button_pressed")
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_colors/font_color_focused = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "New Game"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(300, 66)
+theme_override_styleboxes/normal = SubResource("style_button_normal")
+theme_override_styleboxes/focus = SubResource("style_button_focus")
+theme_override_styleboxes/hover = SubResource("style_button_hover")
+theme_override_styleboxes/pressed = SubResource("style_button_pressed")
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_colors/font_color_focused = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Quit"
+
+[node name="ProgressionPanel" type="ColorRect" parent="."]
+anchor_left = 1
+anchor_right = 1
+offset_left = -330
+offset_right = -30
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 452
+offset_bottom = 528
+modulate = Color(0.04, 0.06, 0.12, 0.92)
+
+[node name="ProgressionLabel" type="Label" parent="ProgressionPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140
+offset_right = 140
+anchor_top = 0
+anchor_bottom = 0
+offset_top = 10
+offset_bottom = 68
+autowrap = true
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+
+[node name="OverwriteDialog" type="AcceptDialog" parent="."]
+title = "Overwrite saved progress?"
+dialog_text = "A saved game exists. Starting New Game will overwrite your progress. Continue?"
+ok_button_text = "Yes"
+cancel_button_text = "Cancel"

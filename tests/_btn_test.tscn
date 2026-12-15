@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://btn_test_0001"]
+
+[ext_resource type="Script" path="res://tests/_btn_cap.gd" id="1_test"]
+[sub_resource type="StyleBoxFlat" id="sb"]
+bg_color = Color(0.05, 0.08, 0.16, 0.94)
+border_width = Vector2(3, 3)
+border_color = Color(0.95, 0.8, 0.35, 1)
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.8)
+
+[node name="Root" type="Control"]
+script = ExtResource("1_test")
+anchors_preset = 15
+
+[node name="Btn" type="Button" parent="."]
+position = Vector2(300, 200)
+size = Vector2(300, 66)
+theme_override_styleboxes/normal = SubResource("sb")
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_font_sizes/font_size = 30
+text = "Continue"

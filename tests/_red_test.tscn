@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://red_test_0001"]
+
+[ext_resource type="Script" path="res://tests/_red_test.gd" id="1_test"]
+
+[node name="Root" type="Control"]
+script = ExtResource("1_test")
+anchors_preset = 15
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+
+[node name="Rect" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(1, 0, 0, 1)

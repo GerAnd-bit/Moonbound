@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://vp_test_0001"]
+
+[ext_resource type="Script" path="res://tests/_vp_test.gd" id="1_test"]
+
+[node name="Root" type="Control"]
+script = ExtResource("1_test")
+anchors_preset = 15
+
+[node name="Viewport" type="Viewport" parent="."]
+size = Vector2(960, 540)
+
+[node name="Container" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+
+[node name="Rect" type="ColorRect" parent="Viewport"]
+anchors_preset = 15
+color = Color(1, 0, 0, 1)

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://42st4qb2d50b"]
 
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" uid="uid://dt0tu8qv7nj4r" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/world/meadow_platform.tscn" id="2_platform"]
 [ext_resource type="Script" uid="uid://caor1grsqxhpi" path="res://scripts/systems/moon_meadow.gd" id="3_level"]
 [ext_resource type="PackedScene" path="res://scenes/world/star.tscn" id="4_star"]
@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/boar.tscn" id="17_boar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hazard"]
-size = Vector2(42, 10)
+size = Vector2(31, 10)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
 size = Vector2(36, 56)
@@ -539,7 +539,7 @@ color = Color(0.68, 0.7, 0.82, 0.7)
 polygon = PackedVector2Array(0, -2, 1, -1, 2, 0, 1, 1, 0, 2, -1, 1, -2, 0, -1, -1)
 
 [node name="StartGround" parent="." unique_id=485797765 instance=ExtResource("15_ground")]
-position = Vector2(160, 176)
+position = Vector2(160, 177)
 scale = Vector2(5, 1)
 
 [node name="MeadowGroundA" parent="." unique_id=1122274062 instance=ExtResource("15_ground")]
@@ -651,7 +651,7 @@ color = Color(0.86, 0.35, 0.46, 1)
 polygon = PackedVector2Array(-21, 5, -15, -5, -8, 5, -2, -5, 1, 0, 5, 5, 12, -5, 14, 1, 21, 5, 13, 5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hazard4" unique_id=2141215678]
-position = Vector2(-24, 6)
+position = Vector2(-24.5, 6)
 shape = SubResource("RectangleShape2D_hazard")
 
 [node name="EarlyRockCluster" type="Node2D" parent="." unique_id=827703157]
@@ -917,7 +917,7 @@ position = Vector2(1495, 84)
 position = Vector2(1609, 59)
 
 [node name="Player" parent="." unique_id=1720867606 instance=ExtResource("1_player")]
-position = Vector2(64, 156)
+position = Vector2(52, 154)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1420110770]
 
@@ -970,58 +970,51 @@ theme_override_font_sizes/font_size = 30
 text = "Stars Collected: 0/10"
 
 [node name="RestartHint" type="Label" parent="CanvasLayer/CompletionPanel" unique_id=1559526493]
-  layout_mode = 0
-  offset_left = 150.0
-  offset_top = 183.0
-  offset_right = 570.0
-  offset_bottom = 225.0
-  theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
-  theme_override_font_sizes/font_size = 24
-  text = "Press R to restart"
+layout_mode = 0
+offset_left = 150.0
+offset_top = 183.0
+offset_right = 570.0
+offset_bottom = 225.0
+theme_override_colors/font_color = Color(0.72, 0.78, 0.92, 1)
+theme_override_font_sizes/font_size = 24
+text = "Press R to restart"
 
 [node name="ExitHint" type="Label" parent="CanvasLayer" unique_id=888100001]
-  layout_mode = 0
-  offset_left = 260.0
-  offset_top = 440.0
-  offset_right = 700.0
-  offset_bottom = 480.0
-  theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
-  theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-  theme_override_constants/shadow_offset_x = 2
-  theme_override_constants/shadow_offset_y = 2
-  theme_override_font_sizes/font_size = 24
-  text = ""
-  visible = false
+visible = false
+offset_left = 260.0
+offset_top = 440.0
+offset_right = 700.0
+offset_bottom = 480.0
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
 
 [node name="Boar1" parent="." unique_id=900100001 instance=ExtResource("17_boar")]
-position = Vector2(521, 114)
+position = Vector2(523, 107)
 patrol_min = 470.0
 patrol_max = 570.0
-speed = 37.0
 
 [node name="Boar2" parent="." unique_id=900100002 instance=ExtResource("17_boar")]
-position = Vector2(1052, 72)
+position = Vector2(1056, 65)
 patrol_min = 990.0
 patrol_max = 1110.0
-speed = 37.0
 
 [node name="Boar3" parent="." unique_id=900100003 instance=ExtResource("17_boar")]
-position = Vector2(1495, 121)
-patrol_min = 1440.0
-patrol_max = 1540.0
-speed = 37.0
+position = Vector2(1539, 114)
+patrol_min = 1457.0
+patrol_max = 1538.0
 
 [node name="Boar4" parent="." unique_id=900100004 instance=ExtResource("17_boar")]
-position = Vector2(290, 168)
-patrol_min = 230.0
-patrol_max = 430.0
-speed = 37.0
+position = Vector2(310, 159)
+patrol_min = 105.0
+patrol_max = 312.0
 
 [node name="Boar5" parent="." unique_id=900100005 instance=ExtResource("17_boar")]
-position = Vector2(1400, 168)
-patrol_min = 1330.0
-patrol_max = 1520.0
-speed = 37.0
+position = Vector2(1371, 160)
+patrol_min = 1068.0
+patrol_max = 1361.0
 
 [connection signal="body_entered" from="Hazard" to="." method="_on_hazard_body_entered"]
 [connection signal="body_entered" from="Hazard2" to="." method="_on_hazard_body_entered"]
