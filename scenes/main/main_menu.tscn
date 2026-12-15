@@ -1,81 +1,266 @@
 [gd_scene format=3 uid="uid://main_menu_0001"]
 
 [ext_resource type="Script" path="res://scenes/main/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/main_menu_background_clean.png" id="2_background"]
+[ext_resource type="SpriteFrames" path="res://scenes/player/idle_frames.tres" id="3_traveler_frames"]
 
-[sub_resource type="StyleBoxFlat" id="style_button"]
-bg_color = Color(0.1, 0.14, 0.25, 1)
-bg_color_focused = Color(0.15, 0.2, 0.3, 1)
-bg_color_pressed = Color(0.2, 0.25, 0.35, 1)
-font_color = Color(1, 0.87, 0.32, 1)
-font_color_pressed = Color(1, 1, 1, 1)
+[sub_resource type="StyleBoxFlat" id="style_button_normal"]
+bg_color = Color(0.05, 0.08, 0.16, 0.94)
+border_width = Vector2(3, 3)
+border_color = Color(0.95, 0.8, 0.35, 1)
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(3, 3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="style_button_hover"]
+bg_color = Color(0.075, 0.11, 0.2, 1)
+border_width = Vector2(3, 3)
+border_color = Color(0.25, 0.85, 1, 1)
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(3, 3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="style_button_pressed"]
+bg_color = Color(0.13, 0.17, 0.28, 1)
+border_width = Vector2(3, 3)
+border_color = Color(1, 0.87, 0.32, 1)
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(3, 3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="style_button_focus"]
+bg_color = Color(0.09, 0.13, 0.22, 1)
+border_width = Vector2(4, 4)
+border_color = Color(0.3, 0.9, 1, 1)
+shadow_color = Color(0, 0, 0, 0.85)
+shadow_offset = Vector2(3, 3)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="style_panel"]
+bg_color = Color(0.04, 0.06, 0.12, 0.92)
 border_width = Vector2(2, 2)
-border_color = Color(0.3, 0.4, 0.5, 1)
+border_color = Color(0.95, 0.8, 0.35, 1)
+shadow_color = Color(0, 0, 0, 0.8)
+shadow_offset = Vector2(2, 2)
+shadow_size = 2
 
-[node name="MainMenu" type="Control" unique_id=1234567890]
+[node name="MainMenu" type="Node2D"]
 script = ExtResource("1_menu")
-anchors_preset = 15
-offset_left = 0
-offset_top = 0
-offset_right = 0
-offset_bottom = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1234567891]
-anchors_preset = 15
-offset_left = 0
-offset_top = 0
-offset_right = 0
-offset_bottom = 0
-alignment = 1
-custom_minimum_size = Vector2(0, 0)
+[node name="Background" type="Sprite2D" parent="."]
+texture = ExtResource("2_background")
+centered = true
+texture_filter = 1
+z_index = -10
 
-[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1234567892]
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" type="Control" parent="MenuLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleShadow" type="Label" parent="MenuLayer/UI"]
 layout_mode = 1
-anchors_preset = 1
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
-theme_override_font_sizes/font_size = 72
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -230
+offset_top = 68
+offset_right = 232
+offset_bottom = 140
+theme_override_colors/font_color = Color(0, 0, 0, 0.7)
+theme_override_font_sizes/font_size = 66
 text = "MOONBOUND"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="ContinueButton" type="Button" parent="VBoxContainer" unique_id=1234567895]
+[node name="TitleLabel" type="Label" parent="MenuLayer/UI"]
 layout_mode = 1
-anchors_preset = 1
-size_flags_vertical = 1
-custom_minimum_size = Vector2(300, 60)
+anchor_left = 0.5
+anchor_top = 0.0
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -230
+offset_top = 70
+offset_right = 232
+offset_bottom = 140
 theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
-theme_override_font_sizes/font_size = 36
-theme_override_styleboxes/normal = SubResource("style_button")
+theme_override_font_sizes/font_size = 66
+text = "MOONBOUND"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Traveler" type="AnimatedSprite2D" parent="MenuLayer/UI"]
+position = Vector2(90, 356)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("3_traveler_frames")
+animation = &"Idle"
+autoplay = &"Idle"
+texture_filter = 0
+
+[node name="ButtonColumn" type="VBoxContainer" parent="MenuLayer/UI"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -340
+offset_top = 150
+offset_right = -40
+offset_bottom = 420
+separation = 18
+alignment = 1
+
+[node name="ContinueButton" type="Button" parent="MenuLayer/UI/ButtonColumn"]
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_stylesets/normal = SubResource("style_button_normal")
+theme_override_stylesets/hover = SubResource("style_button_hover")
+theme_override_stylesets/pressed = SubResource("style_button_pressed")
+theme_override_stylesets/focus = SubResource("style_button_focus")
+theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
+theme_override_colors/font_color_hover = Color(1, 1, 1, 1)
+theme_override_colors/font_color_focused = Color(1, 1, 1, 1)
+theme_override_colors/font_color_pressed = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
 text = "Continue"
 disabled = true
 
-[node name="NewGameButton" type="Button" parent="VBoxContainer" unique_id=1234567893]
-layout_mode = 1
-anchors_preset = 1
-size_flags_vertical = 1
-custom_minimum_size = Vector2(300, 60)
+[node name="NewGameButton" type="Button" parent="MenuLayer/UI/ButtonColumn"]
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_stylesets/normal = SubResource("style_button_normal")
+theme_override_stylesets/hover = SubResource("style_button_hover")
+theme_override_stylesets/pressed = SubResource("style_button_pressed")
+theme_override_stylesets/focus = SubResource("style_button_focus")
 theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
-theme_override_font_sizes/font_size = 36
-theme_override_styleboxes/normal = SubResource("style_button")
+theme_override_colors/font_color_hover = Color(1, 1, 1, 1)
+theme_override_colors/font_color_focused = Color(1, 1, 1, 1)
+theme_override_colors/font_color_pressed = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
 text = "New Game"
 
-[node name="ProgressionLabel" type="Label" parent="VBoxContainer" unique_id=1234567896]
-layout_mode = 1
-anchors_preset = 1
-size_flags_vertical = 1
-theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
-theme_override_font_sizes/font_size = 24
-text = ""
-
-[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1234567894]
-layout_mode = 1
-anchors_preset = 1
-size_flags_vertical = 1
-custom_minimum_size = Vector2(300, 60)
+[node name="QuitButton" type="Button" parent="MenuLayer/UI/ButtonColumn"]
+custom_minimum_size = Vector2(300, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_stylesets/normal = SubResource("style_button_normal")
+theme_override_stylesets/hover = SubResource("style_button_hover")
+theme_override_stylesets/pressed = SubResource("style_button_pressed")
+theme_override_stylesets/focus = SubResource("style_button_focus")
 theme_override_colors/font_color = Color(1, 0.87, 0.32, 1)
-theme_override_font_sizes/font_size = 36
-theme_override_styleboxes/normal = SubResource("style_button")
+theme_override_colors/font_color_hover = Color(1, 1, 1, 1)
+theme_override_colors/font_color_focused = Color(1, 1, 1, 1)
+theme_override_colors/font_color_pressed = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
 text = "Quit"
 
-[node name="OverwriteDialog" type="AcceptDialog" parent="." unique_id=1234567897]
+[node name="ProgressionPanel" type="PanelContainer" parent="MenuLayer/UI"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -340
+offset_top = 436
+offset_right = -40
+offset_bottom = 512
+theme_override_styles/panel = SubResource("style_panel")
+
+[node name="ProgressionLabel" type="Label" parent="MenuLayer/UI/ProgressionPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.91, 0.67, 1)
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="MoonGlow" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -160
+offset_top = 10
+offset_right = -10
+offset_bottom = 150
+mouse_filter = 2
+
+[node name="Star1" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+offset_left = 60
+offset_top = 40
+offset_right = 66
+offset_bottom = 46
+mouse_filter = 2
+
+[node name="Star2" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+offset_left = 240
+offset_top = 52
+offset_right = 246
+offset_bottom = 58
+mouse_filter = 2
+
+[node name="Star3" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+offset_left = 800
+offset_top = 48
+offset_right = 806
+offset_bottom = 54
+mouse_filter = 2
+
+[node name="Star4" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+offset_left = 880
+offset_top = 110
+offset_right = 886
+offset_bottom = 116
+mouse_filter = 2
+
+[node name="Star5" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+offset_left = 150
+offset_top = 120
+offset_right = 156
+offset_bottom = 126
+mouse_filter = 2
+
+[node name="Star6" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+offset_left = 420
+offset_top = 150
+offset_right = 426
+offset_bottom = 156
+mouse_filter = 2
+
+[node name="Star7" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+offset_left = 900
+offset_top = 210
+offset_right = 906
+offset_bottom = 216
+mouse_filter = 2
+
+[node name="Star8" type="ColorRect" parent="MenuLayer/UI"]
+layout_mode = 1
+offset_left = 60
+offset_top = 200
+offset_right = 66
+offset_bottom = 206
+mouse_filter = 2
+
+[node name="OverwriteDialog" type="AcceptDialog" parent="MenuLayer/UI"]
 title = "Overwrite saved progress?"
 dialog_text = "A saved game exists. Starting New Game will overwrite your progress. Continue?"
 ok_button_text = "Yes"
