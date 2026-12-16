@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://gc_suite_entry_0001"]
+
+[ext_resource type="Script" path="res://tests/gc_integration_runner.gd" id="1_entry"]
+
+[node name="GcIntegrationRunner" type="Node"]
+script = ExtResource("1_entry")

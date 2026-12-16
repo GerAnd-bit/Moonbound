@@ -19,16 +19,18 @@ config/icon="res://icon.svg"
 
 AudioManager="res://scripts/systems/audio_manager.gd"
 SaveManager="res://scripts/systems/save_manager.gd"
+DisplayManager="res://scripts/systems/display_manager.gd"
 
 [display]
 
 window/size/viewport_width=960
 window/size/viewport_height=540
-window/size/window_width_override=960
-window/size/window_height_override=540
+window/size/window_width_override=1280
+window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/stretch/scale_mode="integer"
+window/mode/fullscreen=true
 
 [input]
 

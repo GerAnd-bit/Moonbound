@@ -18,3 +18,12 @@ Thumbs.db
 *.tmp
 *.bak
 *~
+
+# Godot script/user data metadata
+*.uid
+
+# Agent-generated temporary data (never publish)
+.kilo-backups/
+
+# Release builds (shipped via GitHub Releases, not Git)
+/release/
